@@ -4,7 +4,8 @@
  */
 import type { AttentionItem } from "./attention";
 import type { BrandStatus, CampaignSummary, Ratios, Totals } from "./metrics";
-import type { Brand, Correction, WeeklyRow } from "./model";
+import type { Brand, WeeklyRow } from "./model";
+import type { CorrectionGroup } from "./corrections";
 
 export type BrandWeek = {
   year: number;
@@ -84,6 +85,7 @@ export type AdminBrandCard = {
   spendThisMonth: number;
   profitLast4Weeks: number;
   attentionCount: number;
+  cpaTrend: { week: number; cpaNew: number | null }[]; // last 8 full weeks, oldest first
 };
 
 export type AdminOverview = {
@@ -103,5 +105,6 @@ export type AdminBrandDetail = {
   weeks: AdminWeek[]; // newest first
   totals: Totals & { ratios: Ratios; ourCosts: number; ourProfit: number };
   campaigns: CampaignSummary[] | null;
-  corrections: Correction[];
+  corrections: CorrectionGroup[];
+  correctionCount: number;
 };

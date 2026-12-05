@@ -8,6 +8,7 @@ import "server-only";
 import { allBrands, correctionsFor, dailyFor, findBrand, meta, weeksFor } from "./data";
 import { attentionFor, sortAttention } from "./attention";
 import { brandStatus, campaignSummary, ratios, round2, runningBalances, spendThisMonth, sum } from "./metrics";
+import { groupCorrections } from "./corrections";
 import type { AdminBrandDetail, AdminOverview, BrandView } from "./view-types";
 
 const CAMPAIGN_WINDOW_DAYS = 28;
@@ -116,6 +117,10 @@ export function toAdminOverview(): AdminOverview {
         spendThisMonth: spendThisMonth(weeks, daily, meta),
         profitLast4Weeks: round2(full.reduce((s, w) => s + (profit(w.managementFee, w.ourCosts) ?? 0), 0)),
         attentionCount: items.filter((i) => i.severity === "red" || i.severity === "amber").length,
+        cpaTrend: weeks
+          .filter((w) => !w.flags.includes("partial-week"))
+          .slice(-8)
+          .map((w) => ({ week: w.week, cpaNew: ratios(sum([w])).cpaNew })),
       },
       items,
     };
@@ -153,7 +158,8 @@ export function toAdminBrandDetail(brandId: string): AdminBrandDetail | null {
       .reverse(),
     totals: { ...t, ratios: ratios(t), ourCosts, ourProfit: round2(t.managementFee - ourCosts) },
     campaigns: daily.length ? campaignSummary(daily, meta, CAMPAIGN_WINDOW_DAYS) : null,
-    corrections: correctionsFor(brand.id),
+    corrections: groupCorrections(correctionsFor(brand.id)),
+    correctionCount: correctionsFor(brand.id).length,
   };
 }
 

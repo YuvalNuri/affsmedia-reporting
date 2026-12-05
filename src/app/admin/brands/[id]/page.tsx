@@ -5,6 +5,7 @@ import { toAdminBrandDetail } from "@/lib/views";
 import { AttentionList } from "@/components/AttentionList";
 import { CpaChart } from "@/components/CpaChart";
 import { CampaignTable } from "@/components/CampaignTable";
+import { CorrectionsPanel } from "@/components/CorrectionsPanel";
 import { AsOf, LevelPill, Panel, Stat, Tag, TopBar } from "@/components/ui";
 import { money, money0, num, pct, shortDate } from "@/lib/format";
 import type { WeekFlag } from "@/lib/model";
@@ -173,38 +174,7 @@ export default async function AdminBrandPage({ params }: PageProps<"/admin/brand
           </Panel>
         )}
 
-        <Panel title="Data corrections" right={`${d.corrections.length} changes logged`}>
-          {d.corrections.length === 0 ? (
-            <p className="text-sm text-muted">No corrections.</p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="text-xs text-muted">
-                  <tr className="border-b border-line">
-                    <th className="py-2 pr-3">Issue</th>
-                    <th className="pr-3">Where</th>
-                    <th className="pr-3">Field</th>
-                    <th className="pr-3">Before → after</th>
-                    <th>Why</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {d.corrections.map((c, i) => (
-                    <tr key={i} className="border-b border-line/60 align-top">
-                      <td className="py-2 pr-3 font-medium">{c.issue}</td>
-                      <td className="pr-3 whitespace-nowrap text-muted">{c.where}</td>
-                      <td className="pr-3">{c.field}</td>
-                      <td className="pr-3 font-mono text-xs">
-                        {JSON.stringify(c.before)} → {JSON.stringify(c.after)}
-                      </td>
-                      <td className="text-muted">{c.reason}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </Panel>
+        <CorrectionsPanel groups={d.corrections} cellCount={d.correctionCount} />
       </main>
     </>
   );

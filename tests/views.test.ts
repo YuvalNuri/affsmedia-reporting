@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toBrandView, toAdminOverview, brandIds } from "../src/lib/views";
+import { toBrandView, toAdminOverview, toAdminBrandDetail, brandIds } from "../src/lib/views";
 import { ratios, runningBalances, sum } from "../src/lib/metrics";
 
 /** Every key path in an object, e.g. "weeks[].cpaNew". */
@@ -68,5 +68,22 @@ describe("numbers", () => {
     expect(titles.some((x) => /lumera-skin Budget runs out/.test(x))).toBe(true);
     expect(titles.some((x) => /nordwell .*Prospecting \| Video/.test(x))).toBe(true);
     expect(titles.some((x) => /opportunity nordwell/.test(x))).toBe(true);
+  });
+});
+
+describe("data fixes, as the admin sees them", () => {
+  it("groups the cell-level log into one readable entry per problem", () => {
+    const d = toAdminBrandDetail("nordwell")!;
+    const byIssue = Object.fromEntries(d.corrections.map((g) => [g.issue, g]));
+    expect(d.corrections.map((g) => g.issue)).toEqual(["D4", "D1", "D2", "D9"]);
+    expect(byIssue.D4.highlight).toBe("Our fee was under-billed by $138.27 for W47.");
+    expect(byIssue.D4.changes).toContainEqual({ what: "W47 · Spend", before: "$5,195.32", after: "$6,117.14" });
+    expect(byIssue.D2.weeks).toEqual(["W44", "W47"]);
+    expect(d.correctionCount).toBe(d.corrections.reduce((s, g) => s + g.cellCount, 0));
+  });
+
+  it("shows untracked values as 'not tracked', not 0", () => {
+    const g = toAdminBrandDetail("lumera-skin")!.corrections.find((x) => x.issue === "D6")!;
+    expect(g.changes).toContainEqual({ what: "W45 · Orders", before: "0", after: "not tracked" });
   });
 });
