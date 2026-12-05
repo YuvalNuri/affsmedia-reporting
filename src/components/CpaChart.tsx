@@ -10,7 +10,7 @@ export type CpaPoint = { week: number; label: string; cpaNew: number | null };
 
 const W = 640;
 const H = 220;
-const PAD = { top: 16, right: 64, bottom: 28, left: 48 };
+const PAD = { top: 16, right: 88, bottom: 28, left: 48 };
 
 const fmt = (n: number) => `$${n.toFixed(2)}`;
 
@@ -18,10 +18,12 @@ export function CpaChart({ points, target }: { points: CpaPoint[]; target: numbe
   const [hover, setHover] = useState<number | null>(null);
   if (!points.length) return null;
   const values = points.map((p) => p.cpaNew).filter((v): v is number => v !== null);
-  const max = Math.max(target, ...values) * 1.15;
+  const raw = Math.max(target, ...values) * 1.1;
+  const step = [5, 10, 20, 25, 50, 100, 200].find((s) => raw / s <= 4) ?? 500;
+  const max = Math.ceil(raw / step) * step;
   const x = (i: number) => PAD.left + (i * (W - PAD.left - PAD.right)) / Math.max(1, points.length - 1);
   const y = (v: number) => PAD.top + (1 - v / max) * (H - PAD.top - PAD.bottom);
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(max * t));
+  const ticks = Array.from({ length: Math.round(max / step) + 1 }, (_, i) => i * step);
 
   // Line segments, broken where a week has no tracked orders.
   const segments: string[] = [];
