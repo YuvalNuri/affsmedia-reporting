@@ -1,0 +1,6 @@
+{
+  "today": "2026-12-03",
+  "dataThrough": "2026-12-02",
+  "source": "weekly-and-daily-reports.xlsx",
+  "generatedBy": "scripts/etl/clean.ts"
+}

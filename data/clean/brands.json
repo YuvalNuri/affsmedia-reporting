@@ -1,0 +1,41 @@
+[
+  {
+    "id": "nordwell",
+    "name": "Nordwell",
+    "vertical": "Supplements",
+    "market": "US",
+    "liveSince": "2026-09-07",
+    "targetCpaNewCustomer": 45,
+    "managementFeeRate": 0.15,
+    "accountManager": "Maya",
+    "brandContact": "marketing@nordwell.example",
+    "paymentTerms": "Prepaid, top-up on request",
+    "internalNotes": "Best account. Nobody has asked the brand about a bigger budget yet."
+  },
+  {
+    "id": "lumera-skin",
+    "name": "Lumera Skin",
+    "vertical": "Skincare",
+    "market": "US",
+    "liveSince": "2026-09-07",
+    "targetCpaNewCustomer": 55,
+    "managementFeeRate": 0.15,
+    "accountManager": "Tom",
+    "brandContact": "growth@lumeraskin.example",
+    "paymentTerms": "Prepaid, top-up on request",
+    "internalNotes": "Slow to pay. Thin margin for us because of the weekly creative refresh."
+  },
+  {
+    "id": "peak-and-pine-coffee",
+    "name": "Peak & Pine Coffee",
+    "vertical": "Coffee subscription",
+    "market": "US",
+    "liveSince": "2026-09-07",
+    "targetCpaNewCustomer": 40,
+    "managementFeeRate": 0.15,
+    "accountManager": "Tom",
+    "brandContact": "hello@peakandpine.example",
+    "paymentTerms": "Prepaid, top-up on request",
+    "internalNotes": "Asked for a top-up on 12 Nov, no answer yet. Do not mention to the brand that we keep spending on credit. Management wants this account scaled to hit the monthly spend goal."
+  }
+]
