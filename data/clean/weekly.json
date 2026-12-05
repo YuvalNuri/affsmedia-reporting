@@ -213,9 +213,10 @@
     "ourCosts": 465,
     "internalComment": "Brand moved to a new checkout page this week.",
     "flags": [
-      "tracking-gap"
+      "tracking-gap",
+      "restated"
     ],
-    "restatedNote": null
+    "restatedNote": "Orders, new customers and revenue were not recorded this week because of a tracking outage, so they show as 'not tracked' instead of 0."
   },
   {
     "brandId": "lumera-skin",
@@ -504,8 +505,10 @@
     "balanceInSheet": 28653.5,
     "ourCosts": 322,
     "internalComment": null,
-    "flags": [],
-    "restatedNote": null
+    "flags": [
+      "restated"
+    ],
+    "restatedNote": "Conversion figures corrected: an earlier version of this week was sent by mistake."
   },
   {
     "brandId": "nordwell",
@@ -577,9 +580,10 @@
     "ourCosts": 386,
     "internalComment": null,
     "flags": [
-      "fee-underbilled"
+      "fee-underbilled",
+      "restated"
     ],
-    "restatedNote": null
+    "restatedNote": "Corrected: the original report was missing one day of this week. Spend, results and fee now cover every day."
   },
   {
     "brandId": "nordwell",
