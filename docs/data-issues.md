@@ -1,6 +1,28 @@
 # Data issues found in `weekly-and-daily-reports.xlsx`
 
-Status: **found and documented only. Nothing has been fixed yet.** Each fix will be applied later as its own git commit, with a before → after entry in `data/corrections.json`.
+This list was written and committed before any fix (tag `v0-data-issues`). Each fix was then applied as its own git commit, and every change has a before → after entry in `data/clean/corrections.json`.
+
+## Status
+
+| # | Issue | How it was handled | Where |
+|---|---|---|---|
+| D1 | Duplicate Nordwell week 44 | Row 9 removed; row 8 kept (matches daily) | `fix(data): D1`, `scripts/etl/fixes/d1-duplicate-weeks.ts` |
+| D2 | Brand was sent wrong numbers | 3 weeks flagged "restated" with a brand-safe note | `fix(data): D2`, `d2-restated-weeks.ts` |
+| D3 | TOTAL double-counts | TOTAL rows are never read; totals are calculated | base clean step |
+| D4 | Nordwell week 47 missing a day | Rebuilt from daily; fee 779.30 → 917.57, flagged under-billed | `fix(data): D4`, `d4-rebuild-from-daily.ts` |
+| D5 | Spend stored as text | Read as numbers (2 cells) | `fix(data): D5`, `d5-currency-text.ts` |
+| D6 | Lumera week 45 tracking gap | Orders/new customers/revenue = not tracked (not 0); flagged | `fix(data): D6`, `d6-tracking-gap.ts` |
+| D7 | TOTAL ratios averaged | Ratios always calculated from sums (in the app) | base clean step + app |
+| D8 | Peak dates as text | Read as real dates (52 cells) | `fix(data): D8`, `d8-text-dates.ts` |
+| D9 | Partial week 49 | 3 of 7 days recorded; flagged "week to date" | `fix(data): D9`, `d9-partial-week.ts` |
+| D10 | Peak on credit | Handled in the app: true balance + admin alert | app |
+| D11 | Internal fields next to brand data | Handled in the app: brand allow-list + tests | app |
+| D12 | Meta purchases < orders | No fix (normal attribution difference) | app tooltip |
+| D13 | No daily data for Peak | Flagged `no-daily-data`; listed as next step | base clean step |
+| D14 | Floating-point noise | Rounded on display | app |
+| D15 | Tab names are short brand names | Matched to the Brands tab by name prefix; ambiguous names are refused | base clean step |
+
+`npm run etl && npm run validate` rebuilds the clean data and runs every check. Before the fixes, the checks fail 48 times; after them, all pass (`tests/etl.test.ts` proves both).
 
 ## How the data was checked
 - All 9 tabs were read straight from the file. All cells are static values; there are no formulas.
@@ -102,6 +124,11 @@ Dates: Excel serial 46356 = Mon 30 Nov 2026. Week 37 starts Mon 7 Sep 2026, and 
 ### D14: Floating-point noise (cosmetic)
 - **Evidence:** for example, 77.29000000000001 and 9851.309999999999.
 - **Proposed fix:** round money to 2 decimals on display.
+
+### D15: Tab names use short brand names (low, found during import)
+- **Evidence:** the tabs are named `INT - Lumera weekly` and `INT - Peak weekly`, but the Brands tab says "Lumera Skin" and "Peak & Pine Coffee".
+- **Impact:** a lookup by exact name fails. With more brands, two brands could start with the same word.
+- **Fix:** match the tab name to the Brands tab by exact name first, then by prefix. If the match is ambiguous, the import stops with an error.
 
 ---
 
