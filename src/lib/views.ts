@@ -1,0 +1,160 @@
+import "server-only";
+/**
+ * Builds what each screen receives. The brand view is built field by field
+ * from an allow-list: nothing is copied with spread, so an internal field
+ * (costs, profit, notes, comments...) can only reach a brand if someone
+ * adds it here on purpose, and the tests would catch that.
+ */
+import { allBrands, correctionsFor, dailyFor, findBrand, meta, weeksFor } from "./data";
+import { attentionFor, sortAttention } from "./attention";
+import { brandStatus, campaignSummary, ratios, round2, runningBalances, spendThisMonth, sum } from "./metrics";
+import type { AdminBrandDetail, AdminOverview, BrandView } from "./view-types";
+
+const CAMPAIGN_WINDOW_DAYS = 28;
+const asOf = () => ({ today: meta.today, dataThrough: meta.dataThrough });
+
+export function toBrandView(brandId: string): BrandView | null {
+  const b = findBrand(brandId);
+  if (!b) return null;
+  const weeks = weeksFor(b.id);
+  const daily = dailyFor(b.id);
+  const balances = runningBalances(weeks);
+  const status = brandStatus(b, weeks);
+  const t = sum(weeks);
+  const r = ratios(t);
+  const last = status.lastFullWeek;
+
+  return {
+    brand: {
+      name: b.name,
+      vertical: b.vertical,
+      market: b.market,
+      liveSince: b.liveSince,
+      targetCpaNewCustomer: b.targetCpaNewCustomer,
+      managementFeeRate: b.managementFeeRate,
+    },
+    asOf: asOf(),
+    summary: {
+      balance: status.balance,
+      dailySpendPace: status.dailyBurn,
+      spendThisMonth: spendThisMonth(weeks, daily, meta),
+      lastFullWeek: last ? last.week : null,
+      cpaNewLastFullWeek: status.cpaNewLastFullWeek,
+      newCustomersLastFullWeek: last ? last.newCustomers : null,
+      cpaNewLast4Weeks: status.cpaNewLast4Weeks,
+    },
+    totals: {
+      spend: t.spend,
+      managementFee: t.managementFee,
+      topUps: t.topUp,
+      orders: t.orders,
+      newCustomers: t.newCustomers,
+      revenue: t.revenue,
+      cpa: r.cpa,
+      cpaNew: r.cpaNew,
+      aov: r.aov,
+      untrackedWeeks: t.untrackedPeriods,
+    },
+    weeks: weeks
+      .map((w, i) => {
+        const wr = ratios(sum([w]));
+        return {
+          year: w.year,
+          week: w.week,
+          startDate: w.startDate,
+          endDate: w.endDate,
+          daysWithData: w.daysWithData,
+          partial: w.flags.includes("partial-week"),
+          topUp: w.topUp,
+          balance: balances[i],
+          spend: w.spend,
+          managementFee: w.managementFee,
+          impressions: w.impressions,
+          linkClicks: w.linkClicks,
+          metaPurchases: w.metaPurchases,
+          orders: w.orders,
+          newCustomers: w.newCustomers,
+          revenue: w.revenue,
+          cpm: wr.cpm,
+          ctr: wr.ctr,
+          cpa: wr.cpa,
+          cpaNew: wr.cpaNew,
+          aov: wr.aov,
+          trackingGap: w.flags.includes("tracking-gap"),
+          restatedNote: w.restatedNote,
+        };
+      })
+      .reverse(),
+    campaigns: daily.length
+      ? campaignSummary(daily, meta, CAMPAIGN_WINDOW_DAYS).map((c) => ({
+          campaign: c.campaign,
+          spend: c.totals.spend,
+          newCustomers: c.totals.newCustomers,
+          orders: c.totals.orders,
+          revenue: c.totals.revenue,
+          cpaNew: c.ratios.cpaNew,
+          ctr: c.ratios.ctr,
+        }))
+      : null,
+    campaignWindowDays: CAMPAIGN_WINDOW_DAYS,
+  };
+}
+
+const profit = (fee: number, costs: number | null) => (costs === null ? null : round2(fee - costs));
+
+export function toAdminOverview(): AdminOverview {
+  const cards = allBrands().map((brand) => {
+    const weeks = weeksFor(brand.id);
+    const daily = dailyFor(brand.id);
+    const status = brandStatus(brand, weeks);
+    const items = attentionFor(brand, weeks, daily, meta, status);
+    const full = weeks.filter((w) => !w.flags.includes("partial-week")).slice(-4);
+    return {
+      card: {
+        brand,
+        status,
+        spendThisMonth: spendThisMonth(weeks, daily, meta),
+        profitLast4Weeks: round2(full.reduce((s, w) => s + (profit(w.managementFee, w.ourCosts) ?? 0), 0)),
+        attentionCount: items.filter((i) => i.severity === "red" || i.severity === "amber").length,
+      },
+      items,
+    };
+  });
+  const lastWeeks = cards.map((c) => c.card.status.lastFullWeek).filter((w) => w !== null);
+  const levelRank = { red: 0, amber: 1, green: 2 };
+  return {
+    asOf: asOf(),
+    cards: cards.map((c) => c.card).sort((a, b) => levelRank[a.status.level] - levelRank[b.status.level]),
+    attention: sortAttention(cards.flatMap((c) => c.items)),
+    totals: {
+      spendLastFullWeek: round2(lastWeeks.reduce((s, w) => s + w.spend, 0)),
+      feeLastFullWeek: round2(lastWeeks.reduce((s, w) => s + w.managementFee, 0)),
+      profitLastFullWeek: round2(lastWeeks.reduce((s, w) => s + (profit(w.managementFee, w.ourCosts) ?? 0), 0)),
+    },
+  };
+}
+
+export function toAdminBrandDetail(brandId: string): AdminBrandDetail | null {
+  const brand = findBrand(brandId);
+  if (!brand) return null;
+  const weeks = weeksFor(brand.id);
+  const daily = dailyFor(brand.id);
+  const balances = runningBalances(weeks);
+  const status = brandStatus(brand, weeks);
+  const t = sum(weeks);
+  const ourCosts = round2(weeks.reduce((s, w) => s + (w.ourCosts ?? 0), 0));
+  return {
+    asOf: asOf(),
+    brand,
+    status,
+    attention: sortAttention(attentionFor(brand, weeks, daily, meta, status)),
+    weeks: weeks
+      .map((w, i) => ({ ...w, balance: balances[i], ratios: ratios(sum([w])), ourProfit: profit(w.managementFee, w.ourCosts) }))
+      .reverse(),
+    totals: { ...t, ratios: ratios(t), ourCosts, ourProfit: round2(t.managementFee - ourCosts) },
+    campaigns: daily.length ? campaignSummary(daily, meta, CAMPAIGN_WINDOW_DAYS) : null,
+    corrections: correctionsFor(brand.id),
+  };
+}
+
+export const brandIds = () => allBrands().map((b) => b.id);
