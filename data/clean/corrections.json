@@ -570,5 +570,41 @@
     "before": 779.3,
     "after": 917.57,
     "reason": "Fee recalculated on the full spend (15%)."
+  },
+  {
+    "issue": "D6",
+    "brandId": "lumera-skin",
+    "where": "INT - Lumera weekly row 7 (2026-W45)",
+    "field": "orders",
+    "before": 0,
+    "after": null,
+    "reason": "0 orders while Meta reported 137 purchases (internal comment: \"Brand moved to a new checkout page this week.\"). Tracking broke; the real number is unknown, not zero."
+  },
+  {
+    "issue": "D6",
+    "brandId": "lumera-skin",
+    "where": "INT - Lumera weekly row 7 (2026-W45)",
+    "field": "newCustomers",
+    "before": 0,
+    "after": null,
+    "reason": "0 newCustomers while Meta reported 137 purchases (internal comment: \"Brand moved to a new checkout page this week.\"). Tracking broke; the real number is unknown, not zero."
+  },
+  {
+    "issue": "D6",
+    "brandId": "lumera-skin",
+    "where": "INT - Lumera weekly row 7 (2026-W45)",
+    "field": "revenue",
+    "before": 0,
+    "after": null,
+    "reason": "0 revenue while Meta reported 137 purchases (internal comment: \"Brand moved to a new checkout page this week.\"). Tracking broke; the real number is unknown, not zero."
+  },
+  {
+    "issue": "D6",
+    "brandId": "lumera-skin",
+    "where": "Daily tab, 2026-11-02 to 2026-11-08",
+    "field": "orders, newCustomers, revenue",
+    "before": 0,
+    "after": null,
+    "reason": "Same tracking gap in the 14 daily rows of 2026-W45."
   }
 ]

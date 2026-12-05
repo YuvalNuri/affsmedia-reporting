@@ -203,16 +203,18 @@
     "impressions": 140813,
     "linkClicks": 1948,
     "metaPurchases": 137,
-    "orders": 0,
-    "newCustomers": 0,
-    "revenue": 0,
+    "orders": null,
+    "newCustomers": null,
+    "revenue": null,
     "managementFee": 683.28,
     "source": "INT - Lumera weekly row 7",
     "feeInSheet": 683.28,
     "balanceInSheet": 10498.99,
     "ourCosts": 465,
     "internalComment": "Brand moved to a new checkout page this week.",
-    "flags": [],
+    "flags": [
+      "tracking-gap"
+    ],
     "restatedNote": null
   },
   {
