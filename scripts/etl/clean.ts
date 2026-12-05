@@ -52,6 +52,14 @@ export function resolveBrandId(tabBrandName: string, brands: Brand[]): string {
   throw new Error(`Tab brand "${tabBrandName}" matches ${prefix.length} brands in the Brands tab`);
 }
 
+/** For raw-stage fixes, which run before brands are converted. */
+export function brandIdForSheet(ctx: Ctx, sheet: RawSheet): string | null {
+  if (!sheet.brandName) return null;
+  const brandsSheet = ctx.sheets.find((s) => s.kind === "brands");
+  const names = (brandsSheet?.rows ?? []).map((r) => String(r.cells["Brand"] ?? "")).filter(Boolean);
+  return resolveBrandId(sheet.brandName, names.map((name) => ({ id: slugify(name), name }) as Brand));
+}
+
 function num(ctx: Ctx, row: RawRow, header: string, sheet: string): number | null {
   const { value, problem } = strictNumber(row.cells[header] ?? null);
   if (problem) ctx.problems.push(`${sheet}!${row.addr[header]} (${header}): ${problem}`);

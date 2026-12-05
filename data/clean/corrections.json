@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "issue": "D5",
+    "brandId": "lumera-skin",
+    "where": "INT - Lumera weekly!G11",
+    "field": "Total Spend",
+    "before": "$4,450.55",
+    "after": 4450.55,
+    "reason": "Number was stored as text, so the sheet left it out of totals and ratios."
+  },
+  {
+    "issue": "D5",
+    "brandId": "lumera-skin",
+    "where": "INT - Lumera weekly!G13",
+    "field": "Total Spend",
+    "before": "$4,667.65",
+    "after": 4667.65,
+    "reason": "Number was stored as text, so the sheet left it out of totals and ratios."
+  }
+]
