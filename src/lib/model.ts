@@ -68,6 +68,7 @@ export type DailyRow = {
 export type Correction = {
   issue: string; // e.g. "D4", matches docs/data-issues.md
   brandId: string | null;
+  weekKey?: string; // "brandId|year|week" when the change belongs to one week
   where: string; // e.g. "INT - Nordwell weekly!G5" or "weekly 2026-W47"
   field: string;
   before: unknown;

@@ -1,6 +1,6 @@
 import type { Fix } from "../clean";
 import { addDays, round2 } from "../util";
-import { ADDITIVE, dailyForWeek, sumDaily, weekLabel } from "./shared";
+import { ADDITIVE, dailyForWeek, sumDaily, weekKey, weekLabel } from "./shared";
 
 /**
  * D4: a weekly row that doesn't add up to its daily rows (Nordwell week 47
@@ -40,6 +40,7 @@ export const d4RebuildFromDaily: Fix = {
         ctx.corrections.push({
           issue: "D4",
           brandId: w.brandId,
+          weekKey: weekKey(w),
           where: `${w.source} (${weekLabel(w)})`,
           field: k,
           before: w[k],
@@ -56,6 +57,7 @@ export const d4RebuildFromDaily: Fix = {
         ctx.corrections.push({
           issue: "D4",
           brandId: w.brandId,
+          weekKey: weekKey(w),
           where: `${w.source} (${weekLabel(w)})`,
           field: "managementFee",
           before: w.feeInSheet,

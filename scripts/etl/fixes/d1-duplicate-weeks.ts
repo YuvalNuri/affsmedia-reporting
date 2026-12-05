@@ -31,6 +31,7 @@ export const d1DuplicateWeeks: Fix = {
         ctx.corrections.push({
           issue: "D1",
           brandId: r.brandId,
+          weekKey: weekKey(r),
           where: r.source,
           field: "(whole row)",
           before: Object.fromEntries(differs.map((k) => [k, r[k]])),

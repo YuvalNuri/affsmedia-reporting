@@ -295,7 +295,7 @@
     "week": 49,
     "startDate": "2026-11-30",
     "endDate": "2026-12-06",
-    "daysWithData": 7,
+    "daysWithData": 3,
     "topUp": 0,
     "spend": 1926.93,
     "impressions": 60086,
@@ -310,7 +310,9 @@
     "balanceInSheet": 2370.49,
     "ourCosts": 516,
     "internalComment": null,
-    "flags": [],
+    "flags": [
+      "partial-week"
+    ],
     "restatedNote": null
   },
   {
@@ -609,7 +611,7 @@
     "week": 49,
     "startDate": "2026-11-30",
     "endDate": "2026-12-06",
-    "daysWithData": 7,
+    "daysWithData": 3,
     "topUp": 0,
     "spend": 2485.72,
     "impressions": 100296,
@@ -624,7 +626,9 @@
     "balanceInSheet": 23168.28,
     "ourCosts": 394,
     "internalComment": null,
-    "flags": [],
+    "flags": [
+      "partial-week"
+    ],
     "restatedNote": null
   },
   {
@@ -945,7 +949,7 @@
     "week": 49,
     "startDate": "2026-11-30",
     "endDate": "2026-12-06",
-    "daysWithData": 7,
+    "daysWithData": 3,
     "topUp": 0,
     "spend": 3143.98,
     "impressions": 143346,
@@ -961,7 +965,8 @@
     "ourCosts": 298,
     "internalComment": null,
     "flags": [
-      "no-daily-data"
+      "no-daily-data",
+      "partial-week"
     ],
     "restatedNote": null
   }

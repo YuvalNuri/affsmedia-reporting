@@ -1,5 +1,5 @@
 import type { Fix } from "../clean";
-import { dailyForWeek, weekLabel } from "./shared";
+import { dailyForWeek, weekKey, weekLabel } from "./shared";
 
 /**
  * D6: a week with 0 orders while Meta reports normal purchases means order
@@ -18,6 +18,7 @@ export const d6TrackingGap: Fix = {
         ctx.corrections.push({
           issue: "D6",
           brandId: w.brandId,
+          weekKey: weekKey(w),
           where: `${w.source} (${weekLabel(w)})`,
           field: k,
           before: w[k],
@@ -42,6 +43,7 @@ export const d6TrackingGap: Fix = {
         ctx.corrections.push({
           issue: "D6",
           brandId: w.brandId,
+          weekKey: weekKey(w),
           where: `Daily tab, ${w.startDate} to ${w.endDate}`,
           field: "orders, newCustomers, revenue",
           before: 0,

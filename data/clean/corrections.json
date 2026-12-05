@@ -488,6 +488,7 @@
   {
     "issue": "D1",
     "brandId": "nordwell",
+    "weekKey": "nordwell|2026|44",
     "where": "INT - Nordwell weekly row 9",
     "field": "(whole row)",
     "before": {
@@ -502,6 +503,7 @@
   {
     "issue": "D4",
     "brandId": "nordwell",
+    "weekKey": "nordwell|2026|47",
     "where": "INT - Nordwell weekly row 5 (2026-W47)",
     "field": "spend",
     "before": 5195.32,
@@ -511,6 +513,7 @@
   {
     "issue": "D4",
     "brandId": "nordwell",
+    "weekKey": "nordwell|2026|47",
     "where": "INT - Nordwell weekly row 5 (2026-W47)",
     "field": "impressions",
     "before": 211484,
@@ -520,6 +523,7 @@
   {
     "issue": "D4",
     "brandId": "nordwell",
+    "weekKey": "nordwell|2026|47",
     "where": "INT - Nordwell weekly row 5 (2026-W47)",
     "field": "linkClicks",
     "before": 4585,
@@ -529,6 +533,7 @@
   {
     "issue": "D4",
     "brandId": "nordwell",
+    "weekKey": "nordwell|2026|47",
     "where": "INT - Nordwell weekly row 5 (2026-W47)",
     "field": "metaPurchases",
     "before": 237,
@@ -538,6 +543,7 @@
   {
     "issue": "D4",
     "brandId": "nordwell",
+    "weekKey": "nordwell|2026|47",
     "where": "INT - Nordwell weekly row 5 (2026-W47)",
     "field": "orders",
     "before": 211,
@@ -547,6 +553,7 @@
   {
     "issue": "D4",
     "brandId": "nordwell",
+    "weekKey": "nordwell|2026|47",
     "where": "INT - Nordwell weekly row 5 (2026-W47)",
     "field": "newCustomers",
     "before": 167,
@@ -556,6 +563,7 @@
   {
     "issue": "D4",
     "brandId": "nordwell",
+    "weekKey": "nordwell|2026|47",
     "where": "INT - Nordwell weekly row 5 (2026-W47)",
     "field": "revenue",
     "before": 13616.53,
@@ -565,6 +573,7 @@
   {
     "issue": "D4",
     "brandId": "nordwell",
+    "weekKey": "nordwell|2026|47",
     "where": "INT - Nordwell weekly row 5 (2026-W47)",
     "field": "managementFee",
     "before": 779.3,
@@ -574,6 +583,7 @@
   {
     "issue": "D6",
     "brandId": "lumera-skin",
+    "weekKey": "lumera-skin|2026|45",
     "where": "INT - Lumera weekly row 7 (2026-W45)",
     "field": "orders",
     "before": 0,
@@ -583,6 +593,7 @@
   {
     "issue": "D6",
     "brandId": "lumera-skin",
+    "weekKey": "lumera-skin|2026|45",
     "where": "INT - Lumera weekly row 7 (2026-W45)",
     "field": "newCustomers",
     "before": 0,
@@ -592,6 +603,7 @@
   {
     "issue": "D6",
     "brandId": "lumera-skin",
+    "weekKey": "lumera-skin|2026|45",
     "where": "INT - Lumera weekly row 7 (2026-W45)",
     "field": "revenue",
     "before": 0,
@@ -601,10 +613,41 @@
   {
     "issue": "D6",
     "brandId": "lumera-skin",
+    "weekKey": "lumera-skin|2026|45",
     "where": "Daily tab, 2026-11-02 to 2026-11-08",
     "field": "orders, newCustomers, revenue",
     "before": 0,
     "after": null,
     "reason": "Same tracking gap in the 14 daily rows of 2026-W45."
+  },
+  {
+    "issue": "D9",
+    "brandId": "lumera-skin",
+    "weekKey": "lumera-skin|2026|49",
+    "where": "INT - Lumera weekly row 3 (2026-W49)",
+    "field": "daysWithData",
+    "before": 7,
+    "after": 3,
+    "reason": "Week runs to 2026-12-06 but data ends 2026-12-02: 3 of 7 days."
+  },
+  {
+    "issue": "D9",
+    "brandId": "nordwell",
+    "weekKey": "nordwell|2026|49",
+    "where": "INT - Nordwell weekly row 3 (2026-W49)",
+    "field": "daysWithData",
+    "before": 7,
+    "after": 3,
+    "reason": "Week runs to 2026-12-06 but data ends 2026-12-02: 3 of 7 days."
+  },
+  {
+    "issue": "D9",
+    "brandId": "peak-and-pine-coffee",
+    "weekKey": "peak-and-pine-coffee|2026|49",
+    "where": "INT - Peak weekly row 3 (2026-W49)",
+    "field": "daysWithData",
+    "before": 7,
+    "after": 3,
+    "reason": "Week runs to 2026-12-06 but data ends 2026-12-02: 3 of 7 days."
   }
 ]
