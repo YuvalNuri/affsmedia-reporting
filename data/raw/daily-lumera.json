@@ -1,0 +1,1919 @@
+{
+  "sheet": "Daily - Lumera",
+  "kind": "daily",
+  "brandName": "Lumera",
+  "title": "Lumera Skin - daily by campaign",
+  "headers": [
+    "Date",
+    "Campaign",
+    "Spend",
+    "Impressions",
+    "Link Clicks",
+    "Meta Purchases",
+    "Orders",
+    "New Customers",
+    "Revenue"
+  ],
+  "rows": [
+    {
+      "row": 3,
+      "cells": {
+        "Date": 46358,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 186.53,
+        "Impressions": 4887,
+        "Link Clicks": 83,
+        "Meta Purchases": 7,
+        "Orders": 6,
+        "New Customers": 4,
+        "Revenue": 534.4
+      },
+      "addr": {
+        "Date": "A3",
+        "Campaign": "B3",
+        "Spend": "C3",
+        "Impressions": "D3",
+        "Link Clicks": "E3",
+        "Meta Purchases": "F3",
+        "Orders": "G3",
+        "New Customers": "H3",
+        "Revenue": "I3"
+      }
+    },
+    {
+      "row": 4,
+      "cells": {
+        "Date": 46358,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 434.85,
+        "Impressions": 14873,
+        "Link Clicks": 183,
+        "Meta Purchases": 9,
+        "Orders": 8,
+        "New Customers": 7,
+        "Revenue": 701.81
+      },
+      "addr": {
+        "Date": "A4",
+        "Campaign": "B4",
+        "Spend": "C4",
+        "Impressions": "D4",
+        "Link Clicks": "E4",
+        "Meta Purchases": "F4",
+        "Orders": "G4",
+        "New Customers": "H4",
+        "Revenue": "I4"
+      }
+    },
+    {
+      "row": 5,
+      "cells": {
+        "Date": 46357,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 186.25,
+        "Impressions": 4746,
+        "Link Clicks": 82,
+        "Meta Purchases": 9,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 705.35
+      },
+      "addr": {
+        "Date": "A5",
+        "Campaign": "B5",
+        "Spend": "C5",
+        "Impressions": "D5",
+        "Link Clicks": "E5",
+        "Meta Purchases": "F5",
+        "Orders": "G5",
+        "New Customers": "H5",
+        "Revenue": "I5"
+      }
+    },
+    {
+      "row": 6,
+      "cells": {
+        "Date": 46357,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 490.42,
+        "Impressions": 17597,
+        "Link Clicks": 223,
+        "Meta Purchases": 12,
+        "Orders": 12,
+        "New Customers": 11,
+        "Revenue": 1124.86
+      },
+      "addr": {
+        "Date": "A6",
+        "Campaign": "B6",
+        "Spend": "C6",
+        "Impressions": "D6",
+        "Link Clicks": "E6",
+        "Meta Purchases": "F6",
+        "Orders": "G6",
+        "New Customers": "H6",
+        "Revenue": "I6"
+      }
+    },
+    {
+      "row": 7,
+      "cells": {
+        "Date": 46356,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 183.29,
+        "Impressions": 4549,
+        "Link Clicks": 84,
+        "Meta Purchases": 7,
+        "Orders": 6,
+        "New Customers": 4,
+        "Revenue": 552.06
+      },
+      "addr": {
+        "Date": "A7",
+        "Campaign": "B7",
+        "Spend": "C7",
+        "Impressions": "D7",
+        "Link Clicks": "E7",
+        "Meta Purchases": "F7",
+        "Orders": "G7",
+        "New Customers": "H7",
+        "Revenue": "I7"
+      }
+    },
+    {
+      "row": 8,
+      "cells": {
+        "Date": 46356,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 445.59,
+        "Impressions": 13434,
+        "Link Clicks": 144,
+        "Meta Purchases": 9,
+        "Orders": 8,
+        "New Customers": 7,
+        "Revenue": 742.68
+      },
+      "addr": {
+        "Date": "A8",
+        "Campaign": "B8",
+        "Spend": "C8",
+        "Impressions": "D8",
+        "Link Clicks": "E8",
+        "Meta Purchases": "F8",
+        "Orders": "G8",
+        "New Customers": "H8",
+        "Revenue": "I8"
+      }
+    },
+    {
+      "row": 9,
+      "cells": {
+        "Date": 46355,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 214.48,
+        "Impressions": 5528,
+        "Link Clicks": 110,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 689.83
+      },
+      "addr": {
+        "Date": "A9",
+        "Campaign": "B9",
+        "Spend": "C9",
+        "Impressions": "D9",
+        "Link Clicks": "E9",
+        "Meta Purchases": "F9",
+        "Orders": "G9",
+        "New Customers": "H9",
+        "Revenue": "I9"
+      }
+    },
+    {
+      "row": 10,
+      "cells": {
+        "Date": 46355,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 469.3,
+        "Impressions": 13716,
+        "Link Clicks": 163,
+        "Meta Purchases": 12,
+        "Orders": 10,
+        "New Customers": 9,
+        "Revenue": 994.39
+      },
+      "addr": {
+        "Date": "A10",
+        "Campaign": "B10",
+        "Spend": "C10",
+        "Impressions": "D10",
+        "Link Clicks": "E10",
+        "Meta Purchases": "F10",
+        "Orders": "G10",
+        "New Customers": "H10",
+        "Revenue": "I10"
+      }
+    },
+    {
+      "row": 11,
+      "cells": {
+        "Date": 46354,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 172.78,
+        "Impressions": 5018,
+        "Link Clicks": 102,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 655.66
+      },
+      "addr": {
+        "Date": "A11",
+        "Campaign": "B11",
+        "Spend": "C11",
+        "Impressions": "D11",
+        "Link Clicks": "E11",
+        "Meta Purchases": "F11",
+        "Orders": "G11",
+        "New Customers": "H11",
+        "Revenue": "I11"
+      }
+    },
+    {
+      "row": 12,
+      "cells": {
+        "Date": 46354,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 467.06,
+        "Impressions": 14076,
+        "Link Clicks": 180,
+        "Meta Purchases": 7,
+        "Orders": 8,
+        "New Customers": 7,
+        "Revenue": 676.38
+      },
+      "addr": {
+        "Date": "A12",
+        "Campaign": "B12",
+        "Spend": "C12",
+        "Impressions": "D12",
+        "Link Clicks": "E12",
+        "Meta Purchases": "F12",
+        "Orders": "G12",
+        "New Customers": "H12",
+        "Revenue": "I12"
+      }
+    },
+    {
+      "row": 13,
+      "cells": {
+        "Date": 46353,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 172.27,
+        "Impressions": 4487,
+        "Link Clicks": 85,
+        "Meta Purchases": 5,
+        "Orders": 5,
+        "New Customers": 3,
+        "Revenue": 487.92
+      },
+      "addr": {
+        "Date": "A13",
+        "Campaign": "B13",
+        "Spend": "C13",
+        "Impressions": "D13",
+        "Link Clicks": "E13",
+        "Meta Purchases": "F13",
+        "Orders": "G13",
+        "New Customers": "H13",
+        "Revenue": "I13"
+      }
+    },
+    {
+      "row": 14,
+      "cells": {
+        "Date": 46353,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 483.38,
+        "Impressions": 16095,
+        "Link Clicks": 195,
+        "Meta Purchases": 9,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 790.05
+      },
+      "addr": {
+        "Date": "A14",
+        "Campaign": "B14",
+        "Spend": "C14",
+        "Impressions": "D14",
+        "Link Clicks": "E14",
+        "Meta Purchases": "F14",
+        "Orders": "G14",
+        "New Customers": "H14",
+        "Revenue": "I14"
+      }
+    },
+    {
+      "row": 15,
+      "cells": {
+        "Date": 46352,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 192.88,
+        "Impressions": 5726,
+        "Link Clicks": 89,
+        "Meta Purchases": 7,
+        "Orders": 5,
+        "New Customers": 3,
+        "Revenue": 466.96
+      },
+      "addr": {
+        "Date": "A15",
+        "Campaign": "B15",
+        "Spend": "C15",
+        "Impressions": "D15",
+        "Link Clicks": "E15",
+        "Meta Purchases": "F15",
+        "Orders": "G15",
+        "New Customers": "H15",
+        "Revenue": "I15"
+      }
+    },
+    {
+      "row": 16,
+      "cells": {
+        "Date": 46352,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 478.61,
+        "Impressions": 18121,
+        "Link Clicks": 229,
+        "Meta Purchases": 11,
+        "Orders": 10,
+        "New Customers": 9,
+        "Revenue": 930.21
+      },
+      "addr": {
+        "Date": "A16",
+        "Campaign": "B16",
+        "Spend": "C16",
+        "Impressions": "D16",
+        "Link Clicks": "E16",
+        "Meta Purchases": "F16",
+        "Orders": "G16",
+        "New Customers": "H16",
+        "Revenue": "I16"
+      }
+    },
+    {
+      "row": 17,
+      "cells": {
+        "Date": 46351,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 206.36,
+        "Impressions": 5106,
+        "Link Clicks": 96,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 674.82
+      },
+      "addr": {
+        "Date": "A17",
+        "Campaign": "B17",
+        "Spend": "C17",
+        "Impressions": "D17",
+        "Link Clicks": "E17",
+        "Meta Purchases": "F17",
+        "Orders": "G17",
+        "New Customers": "H17",
+        "Revenue": "I17"
+      }
+    },
+    {
+      "row": 18,
+      "cells": {
+        "Date": 46351,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 440.02,
+        "Impressions": 15267,
+        "Link Clicks": 209,
+        "Meta Purchases": 10,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 831.88
+      },
+      "addr": {
+        "Date": "A18",
+        "Campaign": "B18",
+        "Spend": "C18",
+        "Impressions": "D18",
+        "Link Clicks": "E18",
+        "Meta Purchases": "F18",
+        "Orders": "G18",
+        "New Customers": "H18",
+        "Revenue": "I18"
+      }
+    },
+    {
+      "row": 19,
+      "cells": {
+        "Date": 46350,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 177.63,
+        "Impressions": 5160,
+        "Link Clicks": 94,
+        "Meta Purchases": 10,
+        "Orders": 9,
+        "New Customers": 5,
+        "Revenue": 884.78
+      },
+      "addr": {
+        "Date": "A19",
+        "Campaign": "B19",
+        "Spend": "C19",
+        "Impressions": "D19",
+        "Link Clicks": "E19",
+        "Meta Purchases": "F19",
+        "Orders": "G19",
+        "New Customers": "H19",
+        "Revenue": "I19"
+      }
+    },
+    {
+      "row": 20,
+      "cells": {
+        "Date": 46350,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 421.28,
+        "Impressions": 12753,
+        "Link Clicks": 155,
+        "Meta Purchases": 10,
+        "Orders": 8,
+        "New Customers": 7,
+        "Revenue": 710.42
+      },
+      "addr": {
+        "Date": "A20",
+        "Campaign": "B20",
+        "Spend": "C20",
+        "Impressions": "D20",
+        "Link Clicks": "E20",
+        "Meta Purchases": "F20",
+        "Orders": "G20",
+        "New Customers": "H20",
+        "Revenue": "I20"
+      }
+    },
+    {
+      "row": 21,
+      "cells": {
+        "Date": 46349,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 188,
+        "Impressions": 4569,
+        "Link Clicks": 82,
+        "Meta Purchases": 7,
+        "Orders": 6,
+        "New Customers": 4,
+        "Revenue": 532.24
+      },
+      "addr": {
+        "Date": "A21",
+        "Campaign": "B21",
+        "Spend": "C21",
+        "Impressions": "D21",
+        "Link Clicks": "E21",
+        "Meta Purchases": "F21",
+        "Orders": "G21",
+        "New Customers": "H21",
+        "Revenue": "I21"
+      }
+    },
+    {
+      "row": 22,
+      "cells": {
+        "Date": 46349,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 455.84,
+        "Impressions": 13679,
+        "Link Clicks": 174,
+        "Meta Purchases": 9,
+        "Orders": 7,
+        "New Customers": 6,
+        "Revenue": 631.46
+      },
+      "addr": {
+        "Date": "A22",
+        "Campaign": "B22",
+        "Spend": "C22",
+        "Impressions": "D22",
+        "Link Clicks": "E22",
+        "Meta Purchases": "F22",
+        "Orders": "G22",
+        "New Customers": "H22",
+        "Revenue": "I22"
+      }
+    },
+    {
+      "row": 23,
+      "cells": {
+        "Date": 46348,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 184.13,
+        "Impressions": 4865,
+        "Link Clicks": 95,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 604.85
+      },
+      "addr": {
+        "Date": "A23",
+        "Campaign": "B23",
+        "Spend": "C23",
+        "Impressions": "D23",
+        "Link Clicks": "E23",
+        "Meta Purchases": "F23",
+        "Orders": "G23",
+        "New Customers": "H23",
+        "Revenue": "I23"
+      }
+    },
+    {
+      "row": 24,
+      "cells": {
+        "Date": 46348,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 511.69,
+        "Impressions": 18466,
+        "Link Clicks": 213,
+        "Meta Purchases": 10,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 772.01
+      },
+      "addr": {
+        "Date": "A24",
+        "Campaign": "B24",
+        "Spend": "C24",
+        "Impressions": "D24",
+        "Link Clicks": "E24",
+        "Meta Purchases": "F24",
+        "Orders": "G24",
+        "New Customers": "H24",
+        "Revenue": "I24"
+      }
+    },
+    {
+      "row": 25,
+      "cells": {
+        "Date": 46347,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 164,
+        "Impressions": 4236,
+        "Link Clicks": 82,
+        "Meta Purchases": 8,
+        "Orders": 6,
+        "New Customers": 4,
+        "Revenue": 596.1
+      },
+      "addr": {
+        "Date": "A25",
+        "Campaign": "B25",
+        "Spend": "C25",
+        "Impressions": "D25",
+        "Link Clicks": "E25",
+        "Meta Purchases": "F25",
+        "Orders": "G25",
+        "New Customers": "H25",
+        "Revenue": "I25"
+      }
+    },
+    {
+      "row": 26,
+      "cells": {
+        "Date": 46347,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 388.38,
+        "Impressions": 12695,
+        "Link Clicks": 142,
+        "Meta Purchases": 10,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 765.56
+      },
+      "addr": {
+        "Date": "A26",
+        "Campaign": "B26",
+        "Spend": "C26",
+        "Impressions": "D26",
+        "Link Clicks": "E26",
+        "Meta Purchases": "F26",
+        "Orders": "G26",
+        "New Customers": "H26",
+        "Revenue": "I26"
+      }
+    },
+    {
+      "row": 27,
+      "cells": {
+        "Date": 46346,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 210.91,
+        "Impressions": 5841,
+        "Link Clicks": 117,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 620.15
+      },
+      "addr": {
+        "Date": "A27",
+        "Campaign": "B27",
+        "Spend": "C27",
+        "Impressions": "D27",
+        "Link Clicks": "E27",
+        "Meta Purchases": "F27",
+        "Orders": "G27",
+        "New Customers": "H27",
+        "Revenue": "I27"
+      }
+    },
+    {
+      "row": 28,
+      "cells": {
+        "Date": 46346,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 405.47,
+        "Impressions": 12365,
+        "Link Clicks": 139,
+        "Meta Purchases": 11,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 783.68
+      },
+      "addr": {
+        "Date": "A28",
+        "Campaign": "B28",
+        "Spend": "C28",
+        "Impressions": "D28",
+        "Link Clicks": "E28",
+        "Meta Purchases": "F28",
+        "Orders": "G28",
+        "New Customers": "H28",
+        "Revenue": "I28"
+      }
+    },
+    {
+      "row": 29,
+      "cells": {
+        "Date": 46345,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 181.79,
+        "Impressions": 4719,
+        "Link Clicks": 88,
+        "Meta Purchases": 7,
+        "Orders": 6,
+        "New Customers": 4,
+        "Revenue": 520.34
+      },
+      "addr": {
+        "Date": "A29",
+        "Campaign": "B29",
+        "Spend": "C29",
+        "Impressions": "D29",
+        "Link Clicks": "E29",
+        "Meta Purchases": "F29",
+        "Orders": "G29",
+        "New Customers": "H29",
+        "Revenue": "I29"
+      }
+    },
+    {
+      "row": 30,
+      "cells": {
+        "Date": 46345,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 429.04,
+        "Impressions": 15386,
+        "Link Clicks": 188,
+        "Meta Purchases": 10,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 734.6
+      },
+      "addr": {
+        "Date": "A30",
+        "Campaign": "B30",
+        "Spend": "C30",
+        "Impressions": "D30",
+        "Link Clicks": "E30",
+        "Meta Purchases": "F30",
+        "Orders": "G30",
+        "New Customers": "H30",
+        "Revenue": "I30"
+      }
+    },
+    {
+      "row": 31,
+      "cells": {
+        "Date": 46344,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 181.9,
+        "Impressions": 4965,
+        "Link Clicks": 98,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 636.41
+      },
+      "addr": {
+        "Date": "A31",
+        "Campaign": "B31",
+        "Spend": "C31",
+        "Impressions": "D31",
+        "Link Clicks": "E31",
+        "Meta Purchases": "F31",
+        "Orders": "G31",
+        "New Customers": "H31",
+        "Revenue": "I31"
+      }
+    },
+    {
+      "row": 32,
+      "cells": {
+        "Date": 46344,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 442.75,
+        "Impressions": 14554,
+        "Link Clicks": 177,
+        "Meta Purchases": 11,
+        "Orders": 10,
+        "New Customers": 9,
+        "Revenue": 874.98
+      },
+      "addr": {
+        "Date": "A32",
+        "Campaign": "B32",
+        "Spend": "C32",
+        "Impressions": "D32",
+        "Link Clicks": "E32",
+        "Meta Purchases": "F32",
+        "Orders": "G32",
+        "New Customers": "H32",
+        "Revenue": "I32"
+      }
+    },
+    {
+      "row": 33,
+      "cells": {
+        "Date": 46343,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 168.75,
+        "Impressions": 4305,
+        "Link Clicks": 67,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 683.71
+      },
+      "addr": {
+        "Date": "A33",
+        "Campaign": "B33",
+        "Spend": "C33",
+        "Impressions": "D33",
+        "Link Clicks": "E33",
+        "Meta Purchases": "F33",
+        "Orders": "G33",
+        "New Customers": "H33",
+        "Revenue": "I33"
+      }
+    },
+    {
+      "row": 34,
+      "cells": {
+        "Date": 46343,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 451.95,
+        "Impressions": 16772,
+        "Link Clicks": 202,
+        "Meta Purchases": 11,
+        "Orders": 10,
+        "New Customers": 9,
+        "Revenue": 799.65
+      },
+      "addr": {
+        "Date": "A34",
+        "Campaign": "B34",
+        "Spend": "C34",
+        "Impressions": "D34",
+        "Link Clicks": "E34",
+        "Meta Purchases": "F34",
+        "Orders": "G34",
+        "New Customers": "H34",
+        "Revenue": "I34"
+      }
+    },
+    {
+      "row": 35,
+      "cells": {
+        "Date": 46342,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 199.48,
+        "Impressions": 5585,
+        "Link Clicks": 99,
+        "Meta Purchases": 10,
+        "Orders": 8,
+        "New Customers": 5,
+        "Revenue": 704.36
+      },
+      "addr": {
+        "Date": "A35",
+        "Campaign": "B35",
+        "Spend": "C35",
+        "Impressions": "D35",
+        "Link Clicks": "E35",
+        "Meta Purchases": "F35",
+        "Orders": "G35",
+        "New Customers": "H35",
+        "Revenue": "I35"
+      }
+    },
+    {
+      "row": 36,
+      "cells": {
+        "Date": 46342,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 421.51,
+        "Impressions": 12953,
+        "Link Clicks": 156,
+        "Meta Purchases": 10,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 754.91
+      },
+      "addr": {
+        "Date": "A36",
+        "Campaign": "B36",
+        "Spend": "C36",
+        "Impressions": "D36",
+        "Link Clicks": "E36",
+        "Meta Purchases": "F36",
+        "Orders": "G36",
+        "New Customers": "H36",
+        "Revenue": "I36"
+      }
+    },
+    {
+      "row": 37,
+      "cells": {
+        "Date": 46341,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 176.4,
+        "Impressions": 4303,
+        "Link Clicks": 81,
+        "Meta Purchases": 9,
+        "Orders": 8,
+        "New Customers": 5,
+        "Revenue": 677.91
+      },
+      "addr": {
+        "Date": "A37",
+        "Campaign": "B37",
+        "Spend": "C37",
+        "Impressions": "D37",
+        "Link Clicks": "E37",
+        "Meta Purchases": "F37",
+        "Orders": "G37",
+        "New Customers": "H37",
+        "Revenue": "I37"
+      }
+    },
+    {
+      "row": 38,
+      "cells": {
+        "Date": 46341,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 441.94,
+        "Impressions": 13828,
+        "Link Clicks": 159,
+        "Meta Purchases": 9,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 873.61
+      },
+      "addr": {
+        "Date": "A38",
+        "Campaign": "B38",
+        "Spend": "C38",
+        "Impressions": "D38",
+        "Link Clicks": "E38",
+        "Meta Purchases": "F38",
+        "Orders": "G38",
+        "New Customers": "H38",
+        "Revenue": "I38"
+      }
+    },
+    {
+      "row": 39,
+      "cells": {
+        "Date": 46340,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 184,
+        "Impressions": 4870,
+        "Link Clicks": 98,
+        "Meta Purchases": 6,
+        "Orders": 6,
+        "New Customers": 4,
+        "Revenue": 557.81
+      },
+      "addr": {
+        "Date": "A39",
+        "Campaign": "B39",
+        "Spend": "C39",
+        "Impressions": "D39",
+        "Link Clicks": "E39",
+        "Meta Purchases": "F39",
+        "Orders": "G39",
+        "New Customers": "H39",
+        "Revenue": "I39"
+      }
+    },
+    {
+      "row": 40,
+      "cells": {
+        "Date": 46340,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 434.2,
+        "Impressions": 13486,
+        "Link Clicks": 158,
+        "Meta Purchases": 9,
+        "Orders": 7,
+        "New Customers": 6,
+        "Revenue": 573.35
+      },
+      "addr": {
+        "Date": "A40",
+        "Campaign": "B40",
+        "Spend": "C40",
+        "Impressions": "D40",
+        "Link Clicks": "E40",
+        "Meta Purchases": "F40",
+        "Orders": "G40",
+        "New Customers": "H40",
+        "Revenue": "I40"
+      }
+    },
+    {
+      "row": 41,
+      "cells": {
+        "Date": 46339,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 187.99,
+        "Impressions": 4958,
+        "Link Clicks": 90,
+        "Meta Purchases": 7,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 647.75
+      },
+      "addr": {
+        "Date": "A41",
+        "Campaign": "B41",
+        "Spend": "C41",
+        "Impressions": "D41",
+        "Link Clicks": "E41",
+        "Meta Purchases": "F41",
+        "Orders": "G41",
+        "New Customers": "H41",
+        "Revenue": "I41"
+      }
+    },
+    {
+      "row": 42,
+      "cells": {
+        "Date": 46339,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 472.12,
+        "Impressions": 14422,
+        "Link Clicks": 162,
+        "Meta Purchases": 8,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 804.25
+      },
+      "addr": {
+        "Date": "A42",
+        "Campaign": "B42",
+        "Spend": "C42",
+        "Impressions": "D42",
+        "Link Clicks": "E42",
+        "Meta Purchases": "F42",
+        "Orders": "G42",
+        "New Customers": "H42",
+        "Revenue": "I42"
+      }
+    },
+    {
+      "row": 43,
+      "cells": {
+        "Date": 46338,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 192.45,
+        "Impressions": 5183,
+        "Link Clicks": 99,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 5,
+        "Revenue": 562.52
+      },
+      "addr": {
+        "Date": "A43",
+        "Campaign": "B43",
+        "Spend": "C43",
+        "Impressions": "D43",
+        "Link Clicks": "E43",
+        "Meta Purchases": "F43",
+        "Orders": "G43",
+        "New Customers": "H43",
+        "Revenue": "I43"
+      }
+    },
+    {
+      "row": 44,
+      "cells": {
+        "Date": 46338,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 392.76,
+        "Impressions": 13075,
+        "Link Clicks": 130,
+        "Meta Purchases": 10,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 751.43
+      },
+      "addr": {
+        "Date": "A44",
+        "Campaign": "B44",
+        "Spend": "C44",
+        "Impressions": "D44",
+        "Link Clicks": "E44",
+        "Meta Purchases": "F44",
+        "Orders": "G44",
+        "New Customers": "H44",
+        "Revenue": "I44"
+      }
+    },
+    {
+      "row": 45,
+      "cells": {
+        "Date": 46337,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 177.57,
+        "Impressions": 4712,
+        "Link Clicks": 90,
+        "Meta Purchases": 9,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 650.93
+      },
+      "addr": {
+        "Date": "A45",
+        "Campaign": "B45",
+        "Spend": "C45",
+        "Impressions": "D45",
+        "Link Clicks": "E45",
+        "Meta Purchases": "F45",
+        "Orders": "G45",
+        "New Customers": "H45",
+        "Revenue": "I45"
+      }
+    },
+    {
+      "row": 46,
+      "cells": {
+        "Date": 46337,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 456.75,
+        "Impressions": 15467,
+        "Link Clicks": 183,
+        "Meta Purchases": 10,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 814.57
+      },
+      "addr": {
+        "Date": "A46",
+        "Campaign": "B46",
+        "Spend": "C46",
+        "Impressions": "D46",
+        "Link Clicks": "E46",
+        "Meta Purchases": "F46",
+        "Orders": "G46",
+        "New Customers": "H46",
+        "Revenue": "I46"
+      }
+    },
+    {
+      "row": 47,
+      "cells": {
+        "Date": 46336,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 196.78,
+        "Impressions": 4996,
+        "Link Clicks": 89,
+        "Meta Purchases": 6,
+        "Orders": 5,
+        "New Customers": 3,
+        "Revenue": 504.37
+      },
+      "addr": {
+        "Date": "A47",
+        "Campaign": "B47",
+        "Spend": "C47",
+        "Impressions": "D47",
+        "Link Clicks": "E47",
+        "Meta Purchases": "F47",
+        "Orders": "G47",
+        "New Customers": "H47",
+        "Revenue": "I47"
+      }
+    },
+    {
+      "row": 48,
+      "cells": {
+        "Date": 46336,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 515.35,
+        "Impressions": 18559,
+        "Link Clicks": 234,
+        "Meta Purchases": 10,
+        "Orders": 10,
+        "New Customers": 9,
+        "Revenue": 876.38
+      },
+      "addr": {
+        "Date": "A48",
+        "Campaign": "B48",
+        "Spend": "C48",
+        "Impressions": "D48",
+        "Link Clicks": "E48",
+        "Meta Purchases": "F48",
+        "Orders": "G48",
+        "New Customers": "H48",
+        "Revenue": "I48"
+      }
+    },
+    {
+      "row": 49,
+      "cells": {
+        "Date": 46335,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 202.01,
+        "Impressions": 5291,
+        "Link Clicks": 97,
+        "Meta Purchases": 11,
+        "Orders": 9,
+        "New Customers": 5,
+        "Revenue": 830.77
+      },
+      "addr": {
+        "Date": "A49",
+        "Campaign": "B49",
+        "Spend": "C49",
+        "Impressions": "D49",
+        "Link Clicks": "E49",
+        "Meta Purchases": "F49",
+        "Orders": "G49",
+        "New Customers": "H49",
+        "Revenue": "I49"
+      }
+    },
+    {
+      "row": 50,
+      "cells": {
+        "Date": 46335,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 490.24,
+        "Impressions": 17322,
+        "Link Clicks": 218,
+        "Meta Purchases": 9,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 712.3
+      },
+      "addr": {
+        "Date": "A50",
+        "Campaign": "B50",
+        "Spend": "C50",
+        "Impressions": "D50",
+        "Link Clicks": "E50",
+        "Meta Purchases": "F50",
+        "Orders": "G50",
+        "New Customers": "H50",
+        "Revenue": "I50"
+      }
+    },
+    {
+      "row": 51,
+      "cells": {
+        "Date": 46334,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 216.06,
+        "Impressions": 6291,
+        "Link Clicks": 131,
+        "Meta Purchases": 9,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A51",
+        "Campaign": "B51",
+        "Spend": "C51",
+        "Impressions": "D51",
+        "Link Clicks": "E51",
+        "Meta Purchases": "F51",
+        "Orders": "G51",
+        "New Customers": "H51",
+        "Revenue": "I51"
+      }
+    },
+    {
+      "row": 52,
+      "cells": {
+        "Date": 46334,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 495.13,
+        "Impressions": 15767,
+        "Link Clicks": 149,
+        "Meta Purchases": 12,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A52",
+        "Campaign": "B52",
+        "Spend": "C52",
+        "Impressions": "D52",
+        "Link Clicks": "E52",
+        "Meta Purchases": "F52",
+        "Orders": "G52",
+        "New Customers": "H52",
+        "Revenue": "I52"
+      }
+    },
+    {
+      "row": 53,
+      "cells": {
+        "Date": 46333,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 160.13,
+        "Impressions": 4271,
+        "Link Clicks": 82,
+        "Meta Purchases": 5,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A53",
+        "Campaign": "B53",
+        "Spend": "C53",
+        "Impressions": "D53",
+        "Link Clicks": "E53",
+        "Meta Purchases": "F53",
+        "Orders": "G53",
+        "New Customers": "H53",
+        "Revenue": "I53"
+      }
+    },
+    {
+      "row": 54,
+      "cells": {
+        "Date": 46333,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 461.91,
+        "Impressions": 16360,
+        "Link Clicks": 200,
+        "Meta Purchases": 11,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A54",
+        "Campaign": "B54",
+        "Spend": "C54",
+        "Impressions": "D54",
+        "Link Clicks": "E54",
+        "Meta Purchases": "F54",
+        "Orders": "G54",
+        "New Customers": "H54",
+        "Revenue": "I54"
+      }
+    },
+    {
+      "row": 55,
+      "cells": {
+        "Date": 46332,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 200.29,
+        "Impressions": 5121,
+        "Link Clicks": 100,
+        "Meta Purchases": 8,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A55",
+        "Campaign": "B55",
+        "Spend": "C55",
+        "Impressions": "D55",
+        "Link Clicks": "E55",
+        "Meta Purchases": "F55",
+        "Orders": "G55",
+        "New Customers": "H55",
+        "Revenue": "I55"
+      }
+    },
+    {
+      "row": 56,
+      "cells": {
+        "Date": 46332,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 431.18,
+        "Impressions": 13357,
+        "Link Clicks": 149,
+        "Meta Purchases": 10,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A56",
+        "Campaign": "B56",
+        "Spend": "C56",
+        "Impressions": "D56",
+        "Link Clicks": "E56",
+        "Meta Purchases": "F56",
+        "Orders": "G56",
+        "New Customers": "H56",
+        "Revenue": "I56"
+      }
+    },
+    {
+      "row": 57,
+      "cells": {
+        "Date": 46331,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 202.69,
+        "Impressions": 4862,
+        "Link Clicks": 90,
+        "Meta Purchases": 13,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A57",
+        "Campaign": "B57",
+        "Spend": "C57",
+        "Impressions": "D57",
+        "Link Clicks": "E57",
+        "Meta Purchases": "F57",
+        "Orders": "G57",
+        "New Customers": "H57",
+        "Revenue": "I57"
+      }
+    },
+    {
+      "row": 58,
+      "cells": {
+        "Date": 46331,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 434.21,
+        "Impressions": 13258,
+        "Link Clicks": 168,
+        "Meta Purchases": 10,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A58",
+        "Campaign": "B58",
+        "Spend": "C58",
+        "Impressions": "D58",
+        "Link Clicks": "E58",
+        "Meta Purchases": "F58",
+        "Orders": "G58",
+        "New Customers": "H58",
+        "Revenue": "I58"
+      }
+    },
+    {
+      "row": 59,
+      "cells": {
+        "Date": 46330,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 198.86,
+        "Impressions": 5103,
+        "Link Clicks": 96,
+        "Meta Purchases": 9,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A59",
+        "Campaign": "B59",
+        "Spend": "C59",
+        "Impressions": "D59",
+        "Link Clicks": "E59",
+        "Meta Purchases": "F59",
+        "Orders": "G59",
+        "New Customers": "H59",
+        "Revenue": "I59"
+      }
+    },
+    {
+      "row": 60,
+      "cells": {
+        "Date": 46330,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 429.11,
+        "Impressions": 15522,
+        "Link Clicks": 187,
+        "Meta Purchases": 11,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A60",
+        "Campaign": "B60",
+        "Spend": "C60",
+        "Impressions": "D60",
+        "Link Clicks": "E60",
+        "Meta Purchases": "F60",
+        "Orders": "G60",
+        "New Customers": "H60",
+        "Revenue": "I60"
+      }
+    },
+    {
+      "row": 61,
+      "cells": {
+        "Date": 46329,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 173.78,
+        "Impressions": 4394,
+        "Link Clicks": 87,
+        "Meta Purchases": 6,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A61",
+        "Campaign": "B61",
+        "Spend": "C61",
+        "Impressions": "D61",
+        "Link Clicks": "E61",
+        "Meta Purchases": "F61",
+        "Orders": "G61",
+        "New Customers": "H61",
+        "Revenue": "I61"
+      }
+    },
+    {
+      "row": 62,
+      "cells": {
+        "Date": 46329,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 461.89,
+        "Impressions": 15269,
+        "Link Clicks": 191,
+        "Meta Purchases": 14,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A62",
+        "Campaign": "B62",
+        "Spend": "C62",
+        "Impressions": "D62",
+        "Link Clicks": "E62",
+        "Meta Purchases": "F62",
+        "Orders": "G62",
+        "New Customers": "H62",
+        "Revenue": "I62"
+      }
+    },
+    {
+      "row": 63,
+      "cells": {
+        "Date": 46328,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 204.11,
+        "Impressions": 4895,
+        "Link Clicks": 104,
+        "Meta Purchases": 8,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A63",
+        "Campaign": "B63",
+        "Spend": "C63",
+        "Impressions": "D63",
+        "Link Clicks": "E63",
+        "Meta Purchases": "F63",
+        "Orders": "G63",
+        "New Customers": "H63",
+        "Revenue": "I63"
+      }
+    },
+    {
+      "row": 64,
+      "cells": {
+        "Date": 46328,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 485.83,
+        "Impressions": 16343,
+        "Link Clicks": 214,
+        "Meta Purchases": 11,
+        "Orders": 0,
+        "New Customers": 0,
+        "Revenue": 0
+      },
+      "addr": {
+        "Date": "A64",
+        "Campaign": "B64",
+        "Spend": "C64",
+        "Impressions": "D64",
+        "Link Clicks": "E64",
+        "Meta Purchases": "F64",
+        "Orders": "G64",
+        "New Customers": "H64",
+        "Revenue": "I64"
+      }
+    },
+    {
+      "row": 65,
+      "cells": {
+        "Date": 46327,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 207.27,
+        "Impressions": 5469,
+        "Link Clicks": 102,
+        "Meta Purchases": 10,
+        "Orders": 9,
+        "New Customers": 5,
+        "Revenue": 817.67
+      },
+      "addr": {
+        "Date": "A65",
+        "Campaign": "B65",
+        "Spend": "C65",
+        "Impressions": "D65",
+        "Link Clicks": "E65",
+        "Meta Purchases": "F65",
+        "Orders": "G65",
+        "New Customers": "H65",
+        "Revenue": "I65"
+      }
+    },
+    {
+      "row": 66,
+      "cells": {
+        "Date": 46327,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 428.54,
+        "Impressions": 13845,
+        "Link Clicks": 155,
+        "Meta Purchases": 7,
+        "Orders": 7,
+        "New Customers": 6,
+        "Revenue": 606.23
+      },
+      "addr": {
+        "Date": "A66",
+        "Campaign": "B66",
+        "Spend": "C66",
+        "Impressions": "D66",
+        "Link Clicks": "E66",
+        "Meta Purchases": "F66",
+        "Orders": "G66",
+        "New Customers": "H66",
+        "Revenue": "I66"
+      }
+    },
+    {
+      "row": 67,
+      "cells": {
+        "Date": 46326,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 186.8,
+        "Impressions": 4463,
+        "Link Clicks": 78,
+        "Meta Purchases": 6,
+        "Orders": 5,
+        "New Customers": 3,
+        "Revenue": 478.66
+      },
+      "addr": {
+        "Date": "A67",
+        "Campaign": "B67",
+        "Spend": "C67",
+        "Impressions": "D67",
+        "Link Clicks": "E67",
+        "Meta Purchases": "F67",
+        "Orders": "G67",
+        "New Customers": "H67",
+        "Revenue": "I67"
+      }
+    },
+    {
+      "row": 68,
+      "cells": {
+        "Date": 46326,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 441.57,
+        "Impressions": 14441,
+        "Link Clicks": 172,
+        "Meta Purchases": 11,
+        "Orders": 10,
+        "New Customers": 9,
+        "Revenue": 845.59
+      },
+      "addr": {
+        "Date": "A68",
+        "Campaign": "B68",
+        "Spend": "C68",
+        "Impressions": "D68",
+        "Link Clicks": "E68",
+        "Meta Purchases": "F68",
+        "Orders": "G68",
+        "New Customers": "H68",
+        "Revenue": "I68"
+      }
+    },
+    {
+      "row": 69,
+      "cells": {
+        "Date": 46325,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 221.96,
+        "Impressions": 5254,
+        "Link Clicks": 100,
+        "Meta Purchases": 7,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 664.2
+      },
+      "addr": {
+        "Date": "A69",
+        "Campaign": "B69",
+        "Spend": "C69",
+        "Impressions": "D69",
+        "Link Clicks": "E69",
+        "Meta Purchases": "F69",
+        "Orders": "G69",
+        "New Customers": "H69",
+        "Revenue": "I69"
+      }
+    },
+    {
+      "row": 70,
+      "cells": {
+        "Date": 46325,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 432.93,
+        "Impressions": 14783,
+        "Link Clicks": 181,
+        "Meta Purchases": 10,
+        "Orders": 8,
+        "New Customers": 7,
+        "Revenue": 660.42
+      },
+      "addr": {
+        "Date": "A70",
+        "Campaign": "B70",
+        "Spend": "C70",
+        "Impressions": "D70",
+        "Link Clicks": "E70",
+        "Meta Purchases": "F70",
+        "Orders": "G70",
+        "New Customers": "H70",
+        "Revenue": "I70"
+      }
+    },
+    {
+      "row": 71,
+      "cells": {
+        "Date": 46324,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 195.79,
+        "Impressions": 4656,
+        "Link Clicks": 90,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 700.88
+      },
+      "addr": {
+        "Date": "A71",
+        "Campaign": "B71",
+        "Spend": "C71",
+        "Impressions": "D71",
+        "Link Clicks": "E71",
+        "Meta Purchases": "F71",
+        "Orders": "G71",
+        "New Customers": "H71",
+        "Revenue": "I71"
+      }
+    },
+    {
+      "row": 72,
+      "cells": {
+        "Date": 46324,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 425.73,
+        "Impressions": 13636,
+        "Link Clicks": 144,
+        "Meta Purchases": 7,
+        "Orders": 7,
+        "New Customers": 6,
+        "Revenue": 598.09
+      },
+      "addr": {
+        "Date": "A72",
+        "Campaign": "B72",
+        "Spend": "C72",
+        "Impressions": "D72",
+        "Link Clicks": "E72",
+        "Meta Purchases": "F72",
+        "Orders": "G72",
+        "New Customers": "H72",
+        "Revenue": "I72"
+      }
+    },
+    {
+      "row": 73,
+      "cells": {
+        "Date": 46323,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 199.85,
+        "Impressions": 5217,
+        "Link Clicks": 87,
+        "Meta Purchases": 8,
+        "Orders": 7,
+        "New Customers": 4,
+        "Revenue": 700.62
+      },
+      "addr": {
+        "Date": "A73",
+        "Campaign": "B73",
+        "Spend": "C73",
+        "Impressions": "D73",
+        "Link Clicks": "E73",
+        "Meta Purchases": "F73",
+        "Orders": "G73",
+        "New Customers": "H73",
+        "Revenue": "I73"
+      }
+    },
+    {
+      "row": 74,
+      "cells": {
+        "Date": 46323,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 423.29,
+        "Impressions": 14466,
+        "Link Clicks": 176,
+        "Meta Purchases": 11,
+        "Orders": 10,
+        "New Customers": 9,
+        "Revenue": 878.55
+      },
+      "addr": {
+        "Date": "A74",
+        "Campaign": "B74",
+        "Spend": "C74",
+        "Impressions": "D74",
+        "Link Clicks": "E74",
+        "Meta Purchases": "F74",
+        "Orders": "G74",
+        "New Customers": "H74",
+        "Revenue": "I74"
+      }
+    },
+    {
+      "row": 75,
+      "cells": {
+        "Date": 46322,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 188.12,
+        "Impressions": 4729,
+        "Link Clicks": 90,
+        "Meta Purchases": 7,
+        "Orders": 6,
+        "New Customers": 4,
+        "Revenue": 536.5
+      },
+      "addr": {
+        "Date": "A75",
+        "Campaign": "B75",
+        "Spend": "C75",
+        "Impressions": "D75",
+        "Link Clicks": "E75",
+        "Meta Purchases": "F75",
+        "Orders": "G75",
+        "New Customers": "H75",
+        "Revenue": "I75"
+      }
+    },
+    {
+      "row": 76,
+      "cells": {
+        "Date": 46322,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 451.63,
+        "Impressions": 14255,
+        "Link Clicks": 158,
+        "Meta Purchases": 12,
+        "Orders": 10,
+        "New Customers": 9,
+        "Revenue": 895.9
+      },
+      "addr": {
+        "Date": "A76",
+        "Campaign": "B76",
+        "Spend": "C76",
+        "Impressions": "D76",
+        "Link Clicks": "E76",
+        "Meta Purchases": "F76",
+        "Orders": "G76",
+        "New Customers": "H76",
+        "Revenue": "I76"
+      }
+    },
+    {
+      "row": 77,
+      "cells": {
+        "Date": 46321,
+        "Campaign": "Retargeting | 30d",
+        "Spend": 167.4,
+        "Impressions": 4327,
+        "Link Clicks": 81,
+        "Meta Purchases": 6,
+        "Orders": 6,
+        "New Customers": 4,
+        "Revenue": 584.6
+      },
+      "addr": {
+        "Date": "A77",
+        "Campaign": "B77",
+        "Spend": "C77",
+        "Impressions": "D77",
+        "Link Clicks": "E77",
+        "Meta Purchases": "F77",
+        "Orders": "G77",
+        "New Customers": "H77",
+        "Revenue": "I77"
+      }
+    },
+    {
+      "row": 78,
+      "cells": {
+        "Date": 46321,
+        "Campaign": "Prospecting | Broad",
+        "Spend": 494.83,
+        "Impressions": 16054,
+        "Link Clicks": 189,
+        "Meta Purchases": 11,
+        "Orders": 9,
+        "New Customers": 8,
+        "Revenue": 692.27
+      },
+      "addr": {
+        "Date": "A78",
+        "Campaign": "B78",
+        "Spend": "C78",
+        "Impressions": "D78",
+        "Link Clicks": "E78",
+        "Meta Purchases": "F78",
+        "Orders": "G78",
+        "New Customers": "H78",
+        "Revenue": "I78"
+      }
+    }
+  ]
+}
