@@ -498,5 +498,77 @@
     },
     "after": "removed",
     "reason": "Duplicate of 2026-W44. Kept INT - Nordwell weekly row 8, which matches the daily tab (metaPurchases 270, orders 244, newCustomers 198, revenue 15003.25)."
+  },
+  {
+    "issue": "D4",
+    "brandId": "nordwell",
+    "where": "INT - Nordwell weekly row 5 (2026-W47)",
+    "field": "spend",
+    "before": 5195.32,
+    "after": 6117.14,
+    "reason": "The weekly row leaves out 2026-11-22 (spend 921.82); rebuilt from the daily tab."
+  },
+  {
+    "issue": "D4",
+    "brandId": "nordwell",
+    "where": "INT - Nordwell weekly row 5 (2026-W47)",
+    "field": "impressions",
+    "before": 211484,
+    "after": 248616,
+    "reason": "The weekly row leaves out 2026-11-22 (spend 921.82); rebuilt from the daily tab."
+  },
+  {
+    "issue": "D4",
+    "brandId": "nordwell",
+    "where": "INT - Nordwell weekly row 5 (2026-W47)",
+    "field": "linkClicks",
+    "before": 4585,
+    "after": 5314,
+    "reason": "The weekly row leaves out 2026-11-22 (spend 921.82); rebuilt from the daily tab."
+  },
+  {
+    "issue": "D4",
+    "brandId": "nordwell",
+    "where": "INT - Nordwell weekly row 5 (2026-W47)",
+    "field": "metaPurchases",
+    "before": 237,
+    "after": 278,
+    "reason": "The weekly row leaves out 2026-11-22 (spend 921.82); rebuilt from the daily tab."
+  },
+  {
+    "issue": "D4",
+    "brandId": "nordwell",
+    "where": "INT - Nordwell weekly row 5 (2026-W47)",
+    "field": "orders",
+    "before": 211,
+    "after": 247,
+    "reason": "The weekly row leaves out 2026-11-22 (spend 921.82); rebuilt from the daily tab."
+  },
+  {
+    "issue": "D4",
+    "brandId": "nordwell",
+    "where": "INT - Nordwell weekly row 5 (2026-W47)",
+    "field": "newCustomers",
+    "before": 167,
+    "after": 197,
+    "reason": "The weekly row leaves out 2026-11-22 (spend 921.82); rebuilt from the daily tab."
+  },
+  {
+    "issue": "D4",
+    "brandId": "nordwell",
+    "where": "INT - Nordwell weekly row 5 (2026-W47)",
+    "field": "revenue",
+    "before": 13616.53,
+    "after": 15733.23,
+    "reason": "The weekly row leaves out 2026-11-22 (spend 921.82); rebuilt from the daily tab."
+  },
+  {
+    "issue": "D4",
+    "brandId": "nordwell",
+    "where": "INT - Nordwell weekly row 5 (2026-W47)",
+    "field": "managementFee",
+    "before": 779.3,
+    "after": 917.57,
+    "reason": "Fee recalculated on the full spend (15%)."
   }
 ]
