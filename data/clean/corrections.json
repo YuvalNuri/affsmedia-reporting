@@ -484,5 +484,19 @@
     "before": "09/13/2026",
     "after": "2026-09-13",
     "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D1",
+    "brandId": "nordwell",
+    "where": "INT - Nordwell weekly row 9",
+    "field": "(whole row)",
+    "before": {
+      "metaPurchases": 262,
+      "orders": 233,
+      "newCustomers": 189,
+      "revenue": 14328.1
+    },
+    "after": "removed",
+    "reason": "Duplicate of 2026-W44. Kept INT - Nordwell weekly row 8, which matches the daily tab (metaPurchases 270, orders 244, newCustomers 198, revenue 15003.25)."
   }
 ]

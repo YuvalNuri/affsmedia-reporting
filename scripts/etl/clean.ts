@@ -125,6 +125,7 @@ function convert(ctx: Ctx) {
         newCustomers: num(ctx, r, "New Customers", s.sheet),
         revenue: num(ctx, r, "Revenue", s.sheet),
         managementFee: spend === null ? (null as unknown as number) : round2(spend * brand.managementFeeRate),
+        source: `${s.sheet} row ${r.row}`,
         feeInSheet: num(ctx, r, "Management fee", s.sheet),
         balanceInSheet: num(ctx, r, "Brand Balance", s.sheet),
         ourCosts: num(ctx, r, "Our costs", s.sheet),

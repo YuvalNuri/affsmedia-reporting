@@ -43,6 +43,7 @@ export type WeeklyRow = {
   revenue: number | null;
   managementFee: number; // correct fee = rate x spend
   // ---- internal only ----
+  source: string; // where the row came from, e.g. "INT - Nordwell weekly row 8"
   feeInSheet: number | null; // fee as written in the spreadsheet
   balanceInSheet: number | null; // balance as written in the spreadsheet
   ourCosts: number | null;
