@@ -16,5 +16,473 @@
     "before": "$4,667.65",
     "after": 4667.65,
     "reason": "Number was stored as text, so the sheet left it out of totals and ratios."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C3",
+    "field": "Start Date",
+    "before": "11/30/2026",
+    "after": "2026-11-30",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D3",
+    "field": "End Date",
+    "before": "12/06/2026",
+    "after": "2026-12-06",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C4",
+    "field": "Start Date",
+    "before": "11/23/2026",
+    "after": "2026-11-23",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D4",
+    "field": "End Date",
+    "before": "11/29/2026",
+    "after": "2026-11-29",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C5",
+    "field": "Start Date",
+    "before": "11/16/2026",
+    "after": "2026-11-16",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D5",
+    "field": "End Date",
+    "before": "11/22/2026",
+    "after": "2026-11-22",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C6",
+    "field": "Start Date",
+    "before": "11/09/2026",
+    "after": "2026-11-09",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D6",
+    "field": "End Date",
+    "before": "11/15/2026",
+    "after": "2026-11-15",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C7",
+    "field": "Start Date",
+    "before": "11/02/2026",
+    "after": "2026-11-02",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D7",
+    "field": "End Date",
+    "before": "11/08/2026",
+    "after": "2026-11-08",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C8",
+    "field": "Start Date",
+    "before": "10/26/2026",
+    "after": "2026-10-26",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D8",
+    "field": "End Date",
+    "before": "11/01/2026",
+    "after": "2026-11-01",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C9",
+    "field": "Start Date",
+    "before": "10/19/2026",
+    "after": "2026-10-19",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D9",
+    "field": "End Date",
+    "before": "10/25/2026",
+    "after": "2026-10-25",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C10",
+    "field": "Start Date",
+    "before": "10/12/2026",
+    "after": "2026-10-12",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D10",
+    "field": "End Date",
+    "before": "10/18/2026",
+    "after": "2026-10-18",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C11",
+    "field": "Start Date",
+    "before": "10/05/2026",
+    "after": "2026-10-05",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D11",
+    "field": "End Date",
+    "before": "10/11/2026",
+    "after": "2026-10-11",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C12",
+    "field": "Start Date",
+    "before": "09/28/2026",
+    "after": "2026-09-28",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D12",
+    "field": "End Date",
+    "before": "10/04/2026",
+    "after": "2026-10-04",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C13",
+    "field": "Start Date",
+    "before": "09/21/2026",
+    "after": "2026-09-21",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D13",
+    "field": "End Date",
+    "before": "09/27/2026",
+    "after": "2026-09-27",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C14",
+    "field": "Start Date",
+    "before": "09/14/2026",
+    "after": "2026-09-14",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D14",
+    "field": "End Date",
+    "before": "09/20/2026",
+    "after": "2026-09-20",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!C15",
+    "field": "Start Date",
+    "before": "09/07/2026",
+    "after": "2026-09-07",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "BRAND - Peak weekly!D15",
+    "field": "End Date",
+    "before": "09/13/2026",
+    "after": "2026-09-13",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C3",
+    "field": "Start Date",
+    "before": "11/30/2026",
+    "after": "2026-11-30",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D3",
+    "field": "End Date",
+    "before": "12/06/2026",
+    "after": "2026-12-06",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C4",
+    "field": "Start Date",
+    "before": "11/23/2026",
+    "after": "2026-11-23",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D4",
+    "field": "End Date",
+    "before": "11/29/2026",
+    "after": "2026-11-29",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C5",
+    "field": "Start Date",
+    "before": "11/16/2026",
+    "after": "2026-11-16",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D5",
+    "field": "End Date",
+    "before": "11/22/2026",
+    "after": "2026-11-22",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C6",
+    "field": "Start Date",
+    "before": "11/09/2026",
+    "after": "2026-11-09",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D6",
+    "field": "End Date",
+    "before": "11/15/2026",
+    "after": "2026-11-15",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C7",
+    "field": "Start Date",
+    "before": "11/02/2026",
+    "after": "2026-11-02",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D7",
+    "field": "End Date",
+    "before": "11/08/2026",
+    "after": "2026-11-08",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C8",
+    "field": "Start Date",
+    "before": "10/26/2026",
+    "after": "2026-10-26",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D8",
+    "field": "End Date",
+    "before": "11/01/2026",
+    "after": "2026-11-01",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C9",
+    "field": "Start Date",
+    "before": "10/19/2026",
+    "after": "2026-10-19",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D9",
+    "field": "End Date",
+    "before": "10/25/2026",
+    "after": "2026-10-25",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C10",
+    "field": "Start Date",
+    "before": "10/12/2026",
+    "after": "2026-10-12",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D10",
+    "field": "End Date",
+    "before": "10/18/2026",
+    "after": "2026-10-18",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C11",
+    "field": "Start Date",
+    "before": "10/05/2026",
+    "after": "2026-10-05",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D11",
+    "field": "End Date",
+    "before": "10/11/2026",
+    "after": "2026-10-11",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C12",
+    "field": "Start Date",
+    "before": "09/28/2026",
+    "after": "2026-09-28",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D12",
+    "field": "End Date",
+    "before": "10/04/2026",
+    "after": "2026-10-04",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C13",
+    "field": "Start Date",
+    "before": "09/21/2026",
+    "after": "2026-09-21",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D13",
+    "field": "End Date",
+    "before": "09/27/2026",
+    "after": "2026-09-27",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C14",
+    "field": "Start Date",
+    "before": "09/14/2026",
+    "after": "2026-09-14",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D14",
+    "field": "End Date",
+    "before": "09/20/2026",
+    "after": "2026-09-20",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!C15",
+    "field": "Start Date",
+    "before": "09/07/2026",
+    "after": "2026-09-07",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
+  },
+  {
+    "issue": "D8",
+    "brandId": "peak-and-pine-coffee",
+    "where": "INT - Peak weekly!D15",
+    "field": "End Date",
+    "before": "09/13/2026",
+    "after": "2026-09-13",
+    "reason": "Date was stored as US-format text; the other tabs use real dates."
   }
 ]
