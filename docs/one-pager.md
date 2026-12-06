@@ -1,6 +1,6 @@
 # Meta Ads reporting: what I found, what I did, what I'd build next
 
-**Link:** _(live link)_ · **Code:** github.com/YuvalNuri/affsmedia-reporting (each step is a commit; tags v0 → v2)
+**Link:** https://affsmedia-reporting.vercel.app · **Code:** github.com/YuvalNuri/affsmedia-reporting (each step is a commit; tags v0 → v2)
 
 ## What I found in the data
 The spreadsheets are hand-built, with no formulas, and the internal and brand tabs disagree. I listed 15 issues with cell-level evidence before fixing anything (`docs/data-issues.md`). The ones that matter most:
