@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { requireAdminPage } from "@/lib/dal";
 import { toBrandView } from "@/lib/views";
+import { hiddenSectionsFor } from "@/lib/hides/store";
 import { BrandReport } from "@/components/BrandReport";
 import { TopBar } from "@/components/ui";
 
@@ -8,7 +9,7 @@ import { TopBar } from "@/components/ui";
 export default async function BrandPreviewPage({ params }: PageProps<"/admin/brands/[id]/preview">) {
   await requireAdminPage();
   const { id } = await params;
-  const v = toBrandView(id);
+  const v = toBrandView(id, await hiddenSectionsFor(id));
   if (!v) notFound();
   return (
     <>

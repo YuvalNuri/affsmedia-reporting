@@ -1,5 +1,6 @@
 import { apiRequireBrand } from "@/lib/dal";
 import { toBrandView } from "@/lib/views";
+import { hiddenSectionsFor } from "@/lib/hides/store";
 
 /**
  * GET /api/brand/report: the logged-in brand's own report.
@@ -9,7 +10,7 @@ import { toBrandView } from "@/lib/views";
 export async function GET() {
   const auth = await apiRequireBrand();
   if (auth instanceof Response) return auth;
-  const view = toBrandView(auth.brandId);
+  const view = toBrandView(auth.brandId, await hiddenSectionsFor(auth.brandId));
   if (!view) return Response.json({ error: "Not found" }, { status: 404 });
   return Response.json(view);
 }

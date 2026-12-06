@@ -9,14 +9,23 @@ import { allBrands, correctionsFor, dailyFor, findBrand, meta, weeksFor } from "
 import { attentionFor, sortAttention } from "./attention";
 import { brandStatus, campaignSummary, ratios, round2, runningBalances, spendThisMonth, sum } from "./metrics";
 import { groupCorrections } from "./corrections";
+import type { SectionKey } from "./hides/rules";
 import type { AdminBrandDetail, AdminOverview, BrandView } from "./view-types";
 
 const CAMPAIGN_WINDOW_DAYS = 28;
 const asOf = () => ({ today: meta.today, dataThrough: meta.dataThrough });
 
-export function toBrandView(brandId: string): BrandView | null {
+/**
+ * `hidden`: sections the admin has hidden from this brand right now
+ * (see lib/hides). Their values are left out here, on the server, so they are
+ * never sent to the brand's browser, not even in the page's hidden data.
+ */
+export function toBrandView(brandId: string, hidden: SectionKey[] = []): BrandView | null {
   const b = findBrand(brandId);
   if (!b) return null;
+  const hideBalance = hidden.includes("balance");
+  const hideWeekly = hidden.includes("weekly");
+  const hideCampaigns = hidden.includes("campaigns");
   const weeks = weeksFor(b.id);
   const daily = dailyFor(b.id);
   const balances = runningBalances(weeks);
@@ -35,28 +44,31 @@ export function toBrandView(brandId: string): BrandView | null {
       managementFeeRate: b.managementFeeRate,
     },
     asOf: asOf(),
+    hidden: [...hidden],
     summary: {
-      balance: status.balance,
-      dailySpendPace: status.dailyBurn,
+      balance: hideBalance ? null : status.balance,
+      dailySpendPace: hideBalance ? null : status.dailyBurn,
       spendThisMonth: spendThisMonth(weeks, daily, meta),
       lastFullWeek: last ? last.week : null,
       cpaNewLastFullWeek: status.cpaNewLastFullWeek,
       newCustomersLastFullWeek: last ? last.newCustomers : null,
       cpaNewLast4Weeks: status.cpaNewLast4Weeks,
     },
-    totals: {
-      spend: t.spend,
-      managementFee: t.managementFee,
-      topUps: t.topUp,
-      orders: t.orders,
-      newCustomers: t.newCustomers,
-      revenue: t.revenue,
-      cpa: r.cpa,
-      cpaNew: r.cpaNew,
-      aov: r.aov,
-      untrackedWeeks: t.untrackedPeriods,
-    },
-    weeks: weeks
+    totals: hideWeekly
+      ? null
+      : {
+          spend: t.spend,
+          managementFee: t.managementFee,
+          topUps: hideBalance ? null : t.topUp,
+          orders: t.orders,
+          newCustomers: t.newCustomers,
+          revenue: t.revenue,
+          cpa: r.cpa,
+          cpaNew: r.cpaNew,
+          aov: r.aov,
+          untrackedWeeks: t.untrackedPeriods,
+        },
+    weeks: (hideWeekly ? [] : weeks)
       .map((w, i) => {
         const wr = ratios(sum([w]));
         return {
@@ -66,8 +78,8 @@ export function toBrandView(brandId: string): BrandView | null {
           endDate: w.endDate,
           daysWithData: w.daysWithData,
           partial: w.flags.includes("partial-week"),
-          topUp: w.topUp,
-          balance: balances[i],
+          topUp: hideBalance ? null : w.topUp,
+          balance: hideBalance ? null : balances[i],
           spend: w.spend,
           managementFee: w.managementFee,
           impressions: w.impressions,
@@ -86,17 +98,18 @@ export function toBrandView(brandId: string): BrandView | null {
         };
       })
       .reverse(),
-    campaigns: daily.length
-      ? campaignSummary(daily, meta, CAMPAIGN_WINDOW_DAYS).map((c) => ({
-          campaign: c.campaign,
-          spend: c.totals.spend,
-          newCustomers: c.totals.newCustomers,
-          orders: c.totals.orders,
-          revenue: c.totals.revenue,
-          cpaNew: c.ratios.cpaNew,
-          ctr: c.ratios.ctr,
-        }))
-      : null,
+    campaigns:
+      daily.length && !hideCampaigns
+        ? campaignSummary(daily, meta, CAMPAIGN_WINDOW_DAYS).map((c) => ({
+            campaign: c.campaign,
+            spend: c.totals.spend,
+            newCustomers: c.totals.newCustomers,
+            orders: c.totals.orders,
+            revenue: c.totals.revenue,
+            cpaNew: c.ratios.cpaNew,
+            ctr: c.ratios.ctr,
+          }))
+        : null,
     campaignWindowDays: CAMPAIGN_WINDOW_DAYS,
   };
 }

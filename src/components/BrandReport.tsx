@@ -6,6 +6,16 @@ import type { BrandView } from "@/lib/view-types";
 import { CpaChart } from "./CpaChart";
 import { CampaignTable } from "./CampaignTable";
 import { Panel, Stat, Tag } from "./ui";
+
+const UNAVAILABLE = "This section is temporarily unavailable. Your account team can tell you more.";
+
+function Unavailable({ title }: { title: string }) {
+  return (
+    <Panel title={title}>
+      <p className="text-sm text-muted">{UNAVAILABLE}</p>
+    </Panel>
+  );
+}
 import { longDate, money, money0, monthName, num, pct, shortDate } from "@/lib/format";
 
 export function BrandReport({ v }: { v: BrandView }) {
@@ -13,22 +23,28 @@ export function BrandReport({ v }: { v: BrandView }) {
   const s = v.summary;
   const full = [...v.weeks].reverse().filter((w) => !w.partial);
   const cpaTone = s.cpaNewLastFullWeek === null ? undefined : s.cpaNewLastFullWeek <= target ? "good" : "warn";
-  const runwayDays = s.balance > 0 && s.dailySpendPace > 0 ? Math.floor(s.balance / s.dailySpendPace) : null;
+  const showBalance = s.balance !== null && s.dailySpendPace !== null;
+  const runwayDays = showBalance && s.balance! > 0 && s.dailySpendPace! > 0 ? Math.floor(s.balance! / s.dailySpendPace!) : null;
+  const totals = v.totals;
   const restated = v.weeks.filter((w) => w.restatedNote);
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 px-6 py-6">
       <div className="grid gap-4 md:grid-cols-4">
-        <Stat
-          label="Balance"
-          value={money(s.balance)}
-          note={
-            runwayDays !== null
-              ? `about ${runwayDays} days at the current pace (${money0(s.dailySpendPace)}/day incl. fee)`
-              : `current pace ${money0(s.dailySpendPace)}/day incl. fee`
-          }
-          tone={s.balance < 0 ? "bad" : undefined}
-        />
+        {showBalance ? (
+          <Stat
+            label="Balance"
+            value={money(s.balance)}
+            note={
+              runwayDays !== null
+                ? `about ${runwayDays} days at the current pace (${money0(s.dailySpendPace)}/day incl. fee)`
+                : `current pace ${money0(s.dailySpendPace)}/day incl. fee`
+            }
+            tone={s.balance! < 0 ? "bad" : undefined}
+          />
+        ) : (
+          <Stat label="Balance" value={<span className="text-base font-normal text-muted">Temporarily unavailable</span>} />
+        )}
         <Stat
           label={`Cost per new customer, week ${s.lastFullWeek ?? "–"}`}
           value={money(s.cpaNewLastFullWeek)}
@@ -52,103 +68,120 @@ export function BrandReport({ v }: { v: BrandView }) {
         </div>
       )}
 
-      <Panel title="Cost per new customer, by week" right="dashed line = your target">
-        <CpaChart
-          target={target}
-          points={full.map((w) => ({ week: w.week, label: `${shortDate(w.startDate)} – ${shortDate(w.endDate)}`, cpaNew: w.cpaNew }))}
-        />
-      </Panel>
+      {!totals ? (
+        <Unavailable title="Weekly report" />
+      ) : (
+        <>
+          <Panel title="Cost per new customer, by week" right="dashed line = your target">
+            <CpaChart
+              target={target}
+              points={full.map((w) => ({ week: w.week, label: `${shortDate(w.startDate)} – ${shortDate(w.endDate)}`, cpaNew: w.cpaNew }))}
+            />
+          </Panel>
 
-      <Panel title="Weekly report" right="newest first">
-        <div className="overflow-x-auto">
-          <table className="w-full text-right text-sm">
-            <thead className="text-xs text-muted">
-              <tr className="border-b border-line">
-                <th className="py-2 pr-3 text-left">Week</th>
-                <th className="px-2">Top-up</th>
-                <th className="px-2">Ad spend</th>
-                <th className="px-2">Mgmt fee</th>
-                <th className="px-2">Balance</th>
-                <th className="px-2">Impressions</th>
-                <th className="px-2">Clicks</th>
-                <th className="px-2">CPM</th>
-                <th className="px-2">CTR</th>
-                <th className="px-2" title="Purchases reported by Meta's own attribution">Meta purch.</th>
-                <th className="px-2">Orders</th>
-                <th className="px-2">New cust.</th>
-                <th className="px-2">Revenue</th>
-                <th className="px-2">CPA</th>
-                <th className="px-2">CPA new</th>
-                <th className="px-2">AOV</th>
-              </tr>
-            </thead>
-            <tbody>
-              {v.weeks.map((w) => {
-                const nt = <Tag tone="warn" title="Not tracked">n/t</Tag>;
-                return (
-                  <tr key={`${w.year}-${w.week}`} className="border-b border-line/60 align-top">
-                    <td className="py-2 pr-3 text-left whitespace-nowrap">
-                      <div className="font-medium">
-                        W{w.week}{" "}
-                        {w.partial && <Tag tone="info">to date · {w.daysWithData}/7 days</Tag>}{" "}
-                        {w.restatedNote && <Tag tone="info" title={w.restatedNote}>updated</Tag>}{" "}
-                        {w.trackingGap && <Tag tone="warn">not tracked</Tag>}
-                      </div>
-                      <div className="text-xs text-muted">
-                        {shortDate(w.startDate)} – {shortDate(w.endDate)}
-                      </div>
-                    </td>
-                    <td className="px-2">{w.topUp ? money0(w.topUp) : ""}</td>
-                    <td className="px-2">{money(w.spend)}</td>
-                    <td className="px-2">{money(w.managementFee)}</td>
-                    <td className={`px-2 ${w.balance < 0 ? "text-critical-text" : ""}`}>{money(w.balance)}</td>
-                    <td className="px-2">{num(w.impressions)}</td>
-                    <td className="px-2">{num(w.linkClicks)}</td>
-                    <td className="px-2">{money(w.cpm)}</td>
-                    <td className="px-2">{pct(w.ctr, 2)}</td>
-                    <td className="px-2">{num(w.metaPurchases)}</td>
-                    <td className="px-2">{w.orders === null ? nt : num(w.orders)}</td>
-                    <td className="px-2">{w.newCustomers === null ? nt : num(w.newCustomers)}</td>
-                    <td className="px-2">{w.revenue === null ? nt : money0(w.revenue)}</td>
-                    <td className="px-2">{money(w.cpa)}</td>
-                    <td className={`px-2 font-medium ${w.cpaNew !== null && w.cpaNew > target ? "text-critical-text" : ""}`}>{money(w.cpaNew)}</td>
-                    <td className="px-2">{money(w.aov)}</td>
+          <Panel title="Weekly report" right="newest first">
+            <div className="overflow-x-auto">
+              <table className="w-full text-right text-sm">
+                <thead className="text-xs text-muted">
+                  <tr className="border-b border-line">
+                    <th className="py-2 pr-3 text-left">Week</th>
+                    {showBalance && <th className="px-2">Top-up</th>}
+                    <th className="px-2">Ad spend</th>
+                    <th className="px-2">Mgmt fee</th>
+                    {showBalance && <th className="px-2">Balance</th>}
+                    <th className="px-2">Impressions</th>
+                    <th className="px-2">Clicks</th>
+                    <th className="px-2">CPM</th>
+                    <th className="px-2">CTR</th>
+                    <th className="px-2" title="Purchases reported by Meta's own attribution">
+                      Meta purch.
+                    </th>
+                    <th className="px-2">Orders</th>
+                    <th className="px-2">New cust.</th>
+                    <th className="px-2">Revenue</th>
+                    <th className="px-2">CPA</th>
+                    <th className="px-2">CPA new</th>
+                    <th className="px-2">AOV</th>
                   </tr>
-                );
-              })}
-            </tbody>
-            <tfoot className="font-semibold">
-              <tr>
-                <td className="py-2 pr-3 text-left">Since launch</td>
-                <td className="px-2">{money0(v.totals.topUps)}</td>
-                <td className="px-2">{money0(v.totals.spend)}</td>
-                <td className="px-2">{money0(v.totals.managementFee)}</td>
-                <td className="px-2" colSpan={6}></td>
-                <td className="px-2">{num(v.totals.orders)}</td>
-                <td className="px-2">{num(v.totals.newCustomers)}</td>
-                <td className="px-2">{money0(v.totals.revenue)}</td>
-                <td className="px-2">{money(v.totals.cpa)}</td>
-                <td className="px-2">{money(v.totals.cpaNew)}</td>
-                <td className="px-2">{money(v.totals.aov)}</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        <ul className="mt-3 space-y-1 text-xs text-muted">
-          <li>
-            Balance = top-ups minus ad spend minus the management fee ({pct(v.brand.managementFeeRate)} of ad spend).
-          </li>
-          <li>CPA = ad spend ÷ orders. CPA new = ad spend ÷ new customers. Totals are calculated from the summed numbers.</li>
-          {v.totals.untrackedWeeks > 0 && (
-            <li>n/t = not tracked. Weeks without order tracking are left out of CPA and AOV, instead of counting as zero sales.</li>
-          )}
-          <li>
-            Meta purchases come from Meta&apos;s attribution and orders from your store, so the two can differ slightly.
-          </li>
-        </ul>
-      </Panel>
+                </thead>
+                <tbody>
+                  {v.weeks.map((w) => {
+                    const nt = (
+                      <Tag tone="warn" title="Not tracked">
+                        n/t
+                      </Tag>
+                    );
+                    return (
+                      <tr key={`${w.year}-${w.week}`} className="border-b border-line/60 align-top">
+                        <td className="py-2 pr-3 text-left whitespace-nowrap">
+                          <div className="font-medium">
+                            W{w.week} {w.partial && <Tag tone="info">to date · {w.daysWithData}/7 days</Tag>}{" "}
+                            {w.restatedNote && (
+                              <Tag tone="info" title={w.restatedNote}>
+                                updated
+                              </Tag>
+                            )}{" "}
+                            {w.trackingGap && <Tag tone="warn">not tracked</Tag>}
+                          </div>
+                          <div className="text-xs text-muted">
+                            {shortDate(w.startDate)} – {shortDate(w.endDate)}
+                          </div>
+                        </td>
+                        {showBalance && <td className="px-2">{w.topUp ? money0(w.topUp) : ""}</td>}
+                        <td className="px-2">{money(w.spend)}</td>
+                        <td className="px-2">{money(w.managementFee)}</td>
+                        {showBalance && <td className={`px-2 ${w.balance! < 0 ? "text-critical-text" : ""}`}>{money(w.balance)}</td>}
+                        <td className="px-2">{num(w.impressions)}</td>
+                        <td className="px-2">{num(w.linkClicks)}</td>
+                        <td className="px-2">{money(w.cpm)}</td>
+                        <td className="px-2">{pct(w.ctr, 2)}</td>
+                        <td className="px-2">{num(w.metaPurchases)}</td>
+                        <td className="px-2">{w.orders === null ? nt : num(w.orders)}</td>
+                        <td className="px-2">{w.newCustomers === null ? nt : num(w.newCustomers)}</td>
+                        <td className="px-2">{w.revenue === null ? nt : money0(w.revenue)}</td>
+                        <td className="px-2">{money(w.cpa)}</td>
+                        <td className={`px-2 font-medium ${w.cpaNew !== null && w.cpaNew > target ? "text-critical-text" : ""}`}>
+                          {money(w.cpaNew)}
+                        </td>
+                        <td className="px-2">{money(w.aov)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+                <tfoot className="font-semibold">
+                  <tr>
+                    <td className="py-2 pr-3 text-left">Since launch</td>
+                    {showBalance && <td className="px-2">{money0(totals.topUps)}</td>}
+                    <td className="px-2">{money0(totals.spend)}</td>
+                    <td className="px-2">{money0(totals.managementFee)}</td>
+                    <td className="px-2" colSpan={showBalance ? 6 : 5}></td>
+                    <td className="px-2">{num(totals.orders)}</td>
+                    <td className="px-2">{num(totals.newCustomers)}</td>
+                    <td className="px-2">{money0(totals.revenue)}</td>
+                    <td className="px-2">{money(totals.cpa)}</td>
+                    <td className="px-2">{money(totals.cpaNew)}</td>
+                    <td className="px-2">{money(totals.aov)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <ul className="mt-3 space-y-1 text-xs text-muted">
+              {showBalance && (
+                <li>Balance = top-ups minus ad spend minus the management fee ({pct(v.brand.managementFeeRate)} of ad spend).</li>
+              )}
+              <li>CPA = ad spend ÷ orders. CPA new = ad spend ÷ new customers. Totals are calculated from the summed numbers.</li>
+              {totals.untrackedWeeks > 0 && (
+                <li>n/t = not tracked. Weeks without order tracking are left out of CPA and AOV, instead of counting as zero sales.</li>
+              )}
+              <li>Meta purchases come from Meta&apos;s attribution and orders from your store, so the two can differ slightly.</li>
+            </ul>
+          </Panel>
+        </>
+      )}
 
-      {v.campaigns ? (
+      {v.hidden.includes("campaigns") ? (
+        <Unavailable title="Campaigns" />
+      ) : v.campaigns ? (
         <Panel title={`Campaigns, last ${v.campaignWindowDays} days`}>
           <CampaignTable
             target={target}

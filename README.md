@@ -19,6 +19,15 @@ Replaces the hand-built reporting spreadsheets with a web app that has two parts
 
 The data issues found, and how each was handled, are in [docs/data-issues.md](docs/data-issues.md).
 
+## Hiding a section from a brand
+
+On a brand's admin page, "Hide from the brand" lets the admin hide one section (balance and top-ups, campaign breakdown, or the weekly report) for up to 7 days:
+
+- a reason and the admin's name are required, and every hide is kept in a log (who, what, why, when, who ended it)
+- it ends by itself after 7 days, or earlier with "Show it again now"
+- the hidden values are removed on the server (`toBrandView` in `src/lib/views.ts`), so they never reach the brand's browser; the brand sees "temporarily unavailable"
+- rules: `src/lib/hides/rules.ts`; storage: `src/lib/hides/store.ts` (Upstash Redis online, memory on this computer)
+
 ## Run it locally
 
 ```
@@ -31,7 +40,7 @@ npm run build && npm start           # http://localhost:3000
 
 ```
 npm test                 # data pipeline, allow-list, calculations
-npm run build && npm run test:security   # starts the real app and tries to break in
+npm run build && npm run test:security   # starts the real app and tries to break in (also tests hiding)
 ```
 
 The security tests log in as each brand and try to reach other brands' data (URL, query, path, body), admin pages and APIs, forged or edited cookies, and they scan the API JSON, page HTML and React data stream for internal fields and text.

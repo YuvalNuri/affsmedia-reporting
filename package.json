@@ -11,8 +11,8 @@
         "etl:clean": "tsx scripts/etl/clean.ts",
         "etl": "npm run etl:import && npm run etl:clean",
         "validate": "tsx scripts/etl/validate.ts",
-        "test": "vitest run tests/etl.test.ts tests/views.test.ts",
-        "test:security": "vitest run tests/security.test.ts",
+        "test": "vitest run tests/etl.test.ts tests/views.test.ts tests/hides.test.ts",
+        "test:security": "vitest run tests/security.test.ts tests/hides.security.test.ts",
         "test:all": "next build && vitest run"
     },
     "dependencies": {

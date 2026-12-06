@@ -42,6 +42,7 @@ export async function startTarget(): Promise<Target> {
     ...process.env,
     NODE_ENV: "production" as const,
     SESSION_SECRET: secret,
+    HIDES_STORE: "memory",
     ADMIN_PASSWORD_HASH: hashPassword(adminPassword),
     BRAND_PASSWORD_HASHES: JSON.stringify(Object.fromEntries(Object.entries(brandPasswords).map(([k, v]) => [k, hashPassword(v)]))),
   };

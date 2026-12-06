@@ -5,6 +5,8 @@ import { AttentionList } from "@/components/AttentionList";
 import { CpaSparkline, RunwayMeter } from "@/components/glance";
 import { AsOf, LevelPill, Panel, Stat, TopBar } from "@/components/ui";
 import { money, money0, pct } from "@/lib/format";
+import { hiddenSectionsFor } from "@/lib/hides/store";
+import { SECTIONS } from "@/lib/hides/rules";
 
 export default async function AdminPage() {
   await requireAdminPage();
@@ -15,6 +17,9 @@ export default async function AdminPage() {
   const watch = o.attention.filter((a) => a.severity === "amber").length;
   const partialDays = o.cards[0]?.status.currentWeek?.daysWithData;
   const lastWeek = o.cards[0]?.status.lastFullWeek?.week;
+  const hidden = Object.fromEntries(
+    await Promise.all(o.cards.map(async (c) => [c.brand.id, await hiddenSectionsFor(c.brand.id)] as const)),
+  );
 
   return (
     <>
@@ -74,6 +79,11 @@ export default async function AdminPage() {
                   </div>
                   <LevelPill level={s.level} />
                 </div>
+                {hidden[brand.id]?.length > 0 && (
+                  <p className="mt-2 rounded bg-amber-50 px-2 py-1 text-xs text-warning-text">
+                    Hidden from brand: {hidden[brand.id].map((k) => SECTIONS[k].label).join(", ")}
+                  </p>
+                )}
                 <p className="mt-2 min-h-5 text-sm">{s.reasons.length ? s.reasons.join(" · ") : "Budget and cost per customer on track"}</p>
 
                 <div className="mt-4 grid grid-cols-2 gap-4">
@@ -84,7 +94,9 @@ export default async function AdminPage() {
                     >
                       {money(s.cpaNewLastFullWeek)}
                     </div>
-                    <div className="text-xs text-muted">target {money0(brand.targetCpaNewCustomer)} · week {s.lastFullWeek?.week}</div>
+                    <div className="text-xs text-muted">
+                      target {money0(brand.targetCpaNewCustomer)} · week {s.lastFullWeek?.week}
+                    </div>
                     <CpaSparkline points={cpaTrend} target={brand.targetCpaNewCustomer} />
                   </div>
                   <div>

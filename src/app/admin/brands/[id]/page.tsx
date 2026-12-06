@@ -6,6 +6,9 @@ import { AttentionList } from "@/components/AttentionList";
 import { CpaChart } from "@/components/CpaChart";
 import { CampaignTable } from "@/components/CampaignTable";
 import { CorrectionsPanel } from "@/components/CorrectionsPanel";
+import { HidePanel } from "@/components/HidePanel";
+import { hideLog } from "@/lib/hides/store";
+import { SECTION_KEYS } from "@/lib/hides/rules";
 import { AsOf, LevelPill, Panel, Stat, Tag, TopBar } from "@/components/ui";
 import { money, money0, num, pct, shortDate } from "@/lib/format";
 import type { WeekFlag } from "@/lib/model";
@@ -18,27 +21,25 @@ const FLAG_LABEL: Record<WeekFlag, { text: string; tone: "warn" | "info" | "neut
   "no-daily-data": { text: "no daily data", tone: "neutral" },
 };
 
-export default async function AdminBrandPage({ params }: PageProps<"/admin/brands/[id]">) {
+export default async function AdminBrandPage({ params, searchParams }: PageProps<"/admin/brands/[id]">) {
   await requireAdminPage();
   const { id } = await params;
   const d = toAdminBrandDetail(id);
   if (!d) notFound();
+  const hide = (await searchParams).hide;
+  const log = await hideLog(d.brand.id);
   const { brand, status: s } = d;
   const full = [...d.weeks].reverse().filter((w) => !w.flags.includes("partial-week"));
 
   return (
     <>
-      <TopBar
-        title={brand.name}
-        subtitle={<AsOf {...d.asOf} />}
-        back={{ href: "/admin", label: "All brands" }}
-      />
+      <TopBar title={brand.name} subtitle={<AsOf {...d.asOf} />} back={{ href: "/admin", label: "All brands" }} />
       <main className="mx-auto w-full max-w-7xl space-y-6 px-6 py-6">
         <div className="flex flex-wrap items-center gap-3">
           <LevelPill level={s.level} />
           <span className="text-sm text-muted">
-            {brand.vertical} · {brand.market} · live since {shortDate(brand.liveSince)} · AM {brand.accountManager} ·{" "}
-            {brand.brandContact} · {brand.paymentTerms} · fee {pct(brand.managementFeeRate)}
+            {brand.vertical} · {brand.market} · live since {shortDate(brand.liveSince)} · AM {brand.accountManager} · {brand.brandContact} ·{" "}
+            {brand.paymentTerms} · fee {pct(brand.managementFeeRate)}
           </span>
           <Link
             href={`/admin/brands/${brand.id}/preview`}
@@ -79,10 +80,23 @@ export default async function AdminBrandPage({ params }: PageProps<"/admin/brand
           <AttentionList items={d.attention} notes={{ [brand.id]: brand.internalNotes }} showBrand={false} />
         </Panel>
 
+        <HidePanel
+          brandId={brand.id}
+          brandName={brand.name}
+          log={log}
+          message={typeof hide === "string" ? hide : undefined}
+          now={new Date()}
+          offer={d.campaigns ? undefined : SECTION_KEYS.filter((k) => k !== "campaigns")}
+        />
+
         <Panel title="CPA per new customer, by full week" right="dashed line = target">
           <CpaChart
             target={brand.targetCpaNewCustomer}
-            points={full.map((w) => ({ week: w.week, label: `${shortDate(w.startDate)} – ${shortDate(w.endDate)}`, cpaNew: w.ratios.cpaNew }))}
+            points={full.map((w) => ({
+              week: w.week,
+              label: `${shortDate(w.startDate)} – ${shortDate(w.endDate)}`,
+              cpaNew: w.ratios.cpaNew,
+            }))}
           />
         </Panel>
 
@@ -149,8 +163,8 @@ export default async function AdminBrandPage({ params }: PageProps<"/admin/brand
             </table>
           </div>
           <p className="mt-3 text-xs text-muted">
-            n/t = not tracked. Week {d.weeks[0]?.week} is week to date ({d.weeks[0]?.daysWithData} of 7 days); its costs look like a full week, so
-            its profit is not comparable yet.
+            n/t = not tracked. Week {d.weeks[0]?.week} is week to date ({d.weeks[0]?.daysWithData} of 7 days); its costs look like a full
+            week, so its profit is not comparable yet.
           </p>
         </Panel>
 

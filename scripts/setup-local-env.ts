@@ -41,6 +41,7 @@ writeFileSync(
     `SESSION_SECRET=${randomBytes(32).toString("base64url")}`,
     `ADMIN_PASSWORD_HASH=${hashPassword(adminPassword)}`,
     `BRAND_PASSWORD_HASHES='${JSON.stringify(brandHashes)}'`,
+    "HIDES_STORE=memory",
     "",
   ].join("\n"),
 );

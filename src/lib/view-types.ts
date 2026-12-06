@@ -6,6 +6,7 @@ import type { AttentionItem } from "./attention";
 import type { BrandStatus, CampaignSummary, Ratios, Totals } from "./metrics";
 import type { Brand, WeeklyRow } from "./model";
 import type { CorrectionGroup } from "./corrections";
+import type { SectionKey } from "./hides/rules";
 
 export type BrandWeek = {
   year: number;
@@ -14,8 +15,8 @@ export type BrandWeek = {
   endDate: string;
   daysWithData: number;
   partial: boolean;
-  topUp: number;
-  balance: number;
+  topUp: number | null; // null when the balance section is hidden
+  balance: number | null; // null when the balance section is hidden
   spend: number;
   managementFee: number;
   impressions: number;
@@ -53,9 +54,10 @@ export type BrandView = {
     managementFeeRate: number;
   };
   asOf: { today: string; dataThrough: string };
+  hidden: SectionKey[]; // sections the admin has hidden for now; their data is not in this object
   summary: {
-    balance: number;
-    dailySpendPace: number; // spend + fee per day
+    balance: number | null;
+    dailySpendPace: number | null; // spend + fee per day
     spendThisMonth: number;
     lastFullWeek: number | null;
     cpaNewLastFullWeek: number | null;
@@ -65,7 +67,7 @@ export type BrandView = {
   totals: {
     spend: number;
     managementFee: number;
-    topUps: number;
+    topUps: number | null;
     orders: number;
     newCustomers: number;
     revenue: number;
@@ -73,9 +75,9 @@ export type BrandView = {
     cpaNew: number | null;
     aov: number | null;
     untrackedWeeks: number;
-  };
-  weeks: BrandWeek[]; // newest first
-  campaigns: BrandCampaign[] | null; // null when there is no daily data
+  } | null; // null when the weekly section is hidden
+  weeks: BrandWeek[]; // newest first; empty when the weekly section is hidden
+  campaigns: BrandCampaign[] | null; // null when there is no daily data, or when hidden
   campaignWindowDays: number;
 };
 
