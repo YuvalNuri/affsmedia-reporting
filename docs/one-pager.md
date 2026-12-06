@@ -38,7 +38,7 @@ The spreadsheets are hand-built, with no formulas, and the internal and brand ta
   - each account has its own password, stored only as a hash;
   - signed cookies; the brand comes from the login, never from the web address;
   - changing a password logs out the old sessions.
-  - **106 tests**, run against the real running app, try every way to see another brand's data or internal fields: the web address, the request, edited cookies, and the page's hidden data. I also leaked data on purpose to prove the tests catch it.
+  - **111 tests** (61 of them security tests, also run against the live site: all pass), try every way to see another brand's data or internal fields: the web address, the request, edited cookies, and the page's hidden data. I also leaked data on purpose to prove the tests catch it.
 - **Assumption:** the system goes live and replaces the Excel from now on, so there is no Excel upload.
 
 ## What I'd build next
