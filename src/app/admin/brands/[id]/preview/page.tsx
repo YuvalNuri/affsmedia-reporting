@@ -13,7 +13,7 @@ export default async function BrandPreviewPage({ params }: PageProps<"/admin/bra
   if (!v) notFound();
   return (
     <>
-      <div className="bg-ink px-6 py-2 text-center text-sm text-white">
+      <div className="bg-brand px-6 py-2 text-center text-sm text-white">
         Preview: this is exactly what {v.brand.name} sees when they sign in.
       </div>
       <TopBar

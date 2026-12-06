@@ -57,7 +57,7 @@ export function AttentionList({
                       </p>
                     )}
                     {showBrand && (
-                      <Link href={`/admin/brands/${a.brandId}`} className="inline-block text-series hover:underline">
+                      <Link href={`/admin/brands/${a.brandId}`} className="inline-block font-medium text-brand hover:underline">
                         Open {a.brandName} →
                       </Link>
                     )}

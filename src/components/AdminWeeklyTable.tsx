@@ -60,7 +60,7 @@ const COLS: Col[] = [
 
 export function AdminWeeklyTable({ weeks, target, full, href }: { weeks: AdminWeek[]; target: number; full: boolean; href: string }) {
   const cols = COLS.filter((c) => full || c.main);
-  const tab = (on: boolean) => `rounded-md px-3 py-1 ${on ? "bg-ink text-white" : "text-muted hover:text-ink"}`;
+  const tab = (on: boolean) => `rounded-md px-3 py-1 ${on ? "bg-brand text-white" : "text-muted hover:text-brand"}`;
   return (
     <div id="weekly">
       <div className="mb-3 inline-flex rounded-lg border border-line p-0.5 text-sm" role="group" aria-label="Columns">

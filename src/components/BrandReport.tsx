@@ -61,7 +61,7 @@ export function BrandReport({ v }: { v: BrandView }) {
       </div>
 
       {restated.length > 0 && (
-        <div className="rounded-xl border border-blue-200 bg-blue-50 px-5 py-3 text-sm">
+        <div className="rounded-xl border border-accent/40 bg-accent-soft px-5 py-3 text-sm">
           <div className="font-semibold">Updated figures</div>
           <ul className="mt-1 space-y-0.5">
             {restated.map((w) => (
@@ -170,7 +170,7 @@ export function BrandReport({ v }: { v: BrandView }) {
               </table>
             </div>
             {v.totalsNote && (
-              <p className="mt-3 rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-sm">
+              <p className="mt-3 rounded-md border border-accent/40 bg-accent-soft px-3 py-2 text-sm">
                 <span aria-hidden>ⓘ </span>
                 {v.totalsNote}
               </p>

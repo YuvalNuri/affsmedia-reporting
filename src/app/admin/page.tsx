@@ -70,7 +70,7 @@ export default async function AdminPage() {
               <Link
                 key={brand.id}
                 href={`/admin/brands/${brand.id}`}
-                className="group flex flex-col rounded-xl border border-line bg-surface p-5 transition hover:border-series hover:shadow-sm"
+                className="group flex flex-col rounded-xl border border-line bg-surface p-5 transition hover:border-brand hover:shadow-sm"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -112,7 +112,7 @@ export default async function AdminPage() {
                   <span className="text-muted">
                     {attentionCount ? `${attentionCount} item${attentionCount > 1 ? "s" : ""} to look at` : "Nothing to look at"}
                   </span>
-                  <span className="text-series">Details →</span>
+                  <span className="font-medium text-brand">Details →</span>
                 </div>
               </Link>
             ))}

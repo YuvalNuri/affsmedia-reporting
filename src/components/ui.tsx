@@ -6,19 +6,19 @@ import { longDate } from "@/lib/format";
 
 export function TopBar({ title, subtitle, back }: { title: string; subtitle?: ReactNode; back?: { href: string; label: string } }) {
   return (
-    <header className="border-b border-line bg-surface">
+    <header className="border-t-4 border-b border-t-brand border-b-line bg-surface">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
         <div>
           {back && (
-            <Link href={back.href} className="text-sm text-series hover:underline">
+            <Link href={back.href} className="text-sm font-medium text-brand hover:underline">
               ← {back.label}
             </Link>
           )}
-          <h1 className="text-xl font-semibold">{title}</h1>
+          <h1 className="text-xl font-semibold text-brand">{title}</h1>
           {subtitle && <div className="text-sm text-muted">{subtitle}</div>}
         </div>
         <form method="post" action="/api/auth/logout">
-          <button className="rounded-md border border-line px-3 py-1.5 text-sm hover:bg-page">Sign out</button>
+          <button className="rounded-md border border-line px-3 py-1.5 text-sm hover:border-brand hover:text-brand">Sign out</button>
         </form>
       </div>
     </header>
@@ -52,7 +52,7 @@ export function LevelPill({ level }: { level: Level }) {
 const SEVERITY: Record<Severity, { label: string; icon: string; cls: string }> = {
   red: { label: "Urgent", icon: "●", cls: "text-critical-text border-critical" },
   amber: { label: "Watch", icon: "▲", cls: "text-warning-text border-warning" },
-  opportunity: { label: "Opportunity", icon: "↗", cls: "text-series border-series" },
+  opportunity: { label: "Opportunity", icon: "↗", cls: "text-accent-text border-accent" },
   info: { label: "FYI", icon: "i", cls: "text-muted border-line" },
 };
 
@@ -94,7 +94,7 @@ export function Stat({ label, value, note, tone }: { label: string; value: React
 
 export function Tag({ children, tone = "neutral", title }: { children: ReactNode; tone?: "neutral" | "warn" | "info"; title?: string }) {
   const cls =
-    tone === "warn" ? "bg-amber-50 text-warning-text" : tone === "info" ? "bg-blue-50 text-series" : "bg-page text-muted";
+    tone === "warn" ? "bg-amber-50 text-warning-text" : tone === "info" ? "bg-accent-soft text-accent-text" : "bg-page text-muted";
   return (
     <span title={title} className={`inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-medium ${cls}`}>
       {children}

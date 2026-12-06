@@ -36,7 +36,7 @@ export default async function AdminBrandPage({ params, searchParams }: PageProps
           </span>
           <Link
             href={`/admin/brands/${brand.id}/preview`}
-            className="ml-auto rounded-md border border-line bg-surface px-3 py-1.5 text-sm hover:border-series"
+            className="ml-auto rounded-md border border-brand/30 bg-brand-soft px-3 py-1.5 text-sm font-medium text-brand hover:border-brand"
           >
             See what the brand sees →
           </Link>

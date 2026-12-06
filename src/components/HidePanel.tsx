@@ -26,7 +26,7 @@ const when = (iso: string) =>
     timeZone: "UTC",
   }).format(new Date(iso)) + " UTC";
 
-const input = "w-full rounded-md border border-line bg-surface px-3 py-2 text-sm focus:border-series focus:outline-none";
+const input = "w-full rounded-md border border-line bg-surface px-3 py-2 text-sm focus:border-brand focus:outline-none";
 
 export function HidePanel({
   brandId,
@@ -85,7 +85,7 @@ export function HidePanel({
                     aria-label="Your name"
                     className={`${input} max-w-48`}
                   />
-                  <button className="rounded-md border border-line bg-surface px-3 py-2 text-sm hover:border-series">
+                  <button className="rounded-md border border-line bg-surface px-3 py-2 text-sm hover:border-brand">
                     Show it again now
                   </button>
                 </form>
@@ -128,7 +128,7 @@ export function HidePanel({
               <span className="mb-1 block font-medium">Your name</span>
               <input name="hiddenBy" required maxLength={60} className={input} />
             </label>
-            <button className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+            <button className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover">
               Hide for {HIDE_DAYS} days
             </button>
             <p className="text-xs text-muted md:col-span-4">
