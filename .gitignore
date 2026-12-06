@@ -44,3 +44,7 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 local-passwords.txt
+
+# Online passwords and Vercel values (never commit)
+online-passwords.txt
+online-vercel-settings.txt
