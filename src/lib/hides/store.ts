@@ -49,10 +49,26 @@ function redisStore(url: string, token: string): Store {
   };
 }
 
+/**
+ * Finds the Upstash REST address and token. Vercel may add a custom prefix
+ * to their names (e.g. STORAGE_KV_REST_API_URL), so any "…REST_API_URL" /
+ * "…REST_URL" setting with a matching "…TOKEN" is accepted. Read-only tokens
+ * are skipped, since hiding needs to write.
+ */
+export function findRedisConfig(env: Record<string, string | undefined> = process.env): { url: string; token: string } | null {
+  for (const name of Object.keys(env).sort()) {
+    const m = name.match(/^(.*)(REST_API_URL|REDIS_REST_URL)$/);
+    if (!m || !env[name]?.startsWith("https://")) continue;
+    const tokenName = name.replace(/URL$/, "TOKEN");
+    const token = env[tokenName];
+    if (token) return { url: env[name]!, token };
+  }
+  return null;
+}
+
 function store(): Store | null {
-  const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (url && token) return redisStore(url, token);
+  const redis = findRedisConfig();
+  if (redis) return redisStore(redis.url, redis.token);
   if (process.env.HIDES_STORE === "memory" || process.env.NODE_ENV !== "production") return memoryStore();
   return null;
 }

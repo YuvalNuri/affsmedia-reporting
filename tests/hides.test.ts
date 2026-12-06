@@ -122,3 +122,20 @@ describe("hidden data is left out on the server", () => {
     expect(v).not.toContain("Dana");
   });
 });
+
+describe("finding the online storage settings", async () => {
+  const { findRedisConfig } = await import("../src/lib/hides/store");
+  it.each([
+    [{ KV_REST_API_URL: "https://a.upstash.io", KV_REST_API_TOKEN: "t" }],
+    [{ UPSTASH_REDIS_REST_URL: "https://a.upstash.io", UPSTASH_REDIS_REST_TOKEN: "t" }],
+    [{ STORAGE_KV_REST_API_URL: "https://a.upstash.io", STORAGE_KV_REST_API_TOKEN: "t" }],
+    [{ STORAGE_REST_API_URL: "https://a.upstash.io", STORAGE_REST_API_TOKEN: "t" }],
+  ])("accepts %o", (env) => {
+    expect(findRedisConfig(env)).toEqual({ url: "https://a.upstash.io", token: "t" });
+  });
+  it("ignores a read-only token, a missing token, and non-https addresses", () => {
+    expect(findRedisConfig({ KV_REST_API_URL: "https://a.upstash.io", KV_REST_API_READ_ONLY_TOKEN: "r" })).toBeNull();
+    expect(findRedisConfig({ KV_REST_API_URL: "http://a", KV_REST_API_TOKEN: "t" })).toBeNull();
+    expect(findRedisConfig({ KV_URL: "rediss://x", REDIS_URL: "rediss://x" })).toBeNull();
+  });
+});
