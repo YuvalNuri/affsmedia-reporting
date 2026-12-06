@@ -10,7 +10,7 @@ import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { hashPassword } from "../../src/lib/auth/password";
 
-export type Brand = { id: string; name: string; accountManager: string; brandContact: string; paymentTerms: string; internalNotes: string };
+export type Brand = { id: string; name: string; vertical: string; accountManager: string; brandContact: string; paymentTerms: string; internalNotes: string };
 export const brands = JSON.parse(readFileSync("data/clean/brands.json", "utf8")) as Brand[];
 export const weekly = JSON.parse(readFileSync("data/clean/weekly.json", "utf8")) as { brandId: string; internalComment: string | null }[];
 
@@ -23,7 +23,14 @@ export type Target = {
   isLocal: boolean;
 };
 
-export async function startTarget(): Promise<Target> {
+/** Options let a test restart the app with the same secret but a changed password. */
+export type StartOptions = { secret?: string; adminPassword?: string; brandPasswords?: Record<string, string> };
+
+// Same password → same stored hash, like a value that stays unchanged in Vercel's settings.
+const hashes = new Map<string, string>();
+const hashOnce = (pw: string) => hashes.get(pw) ?? (hashes.set(pw, hashPassword(pw)), hashes.get(pw)!);
+
+export async function startTarget(opts: StartOptions = {}): Promise<Target> {
   if (process.env.SECURITY_BASE_URL) {
     return {
       base: process.env.SECURITY_BASE_URL.replace(/\/$/, ""),
@@ -35,16 +42,17 @@ export async function startTarget(): Promise<Target> {
     };
   }
   const port = 3210 + Math.floor(Math.random() * 500);
-  const secret = randomBytes(32).toString("base64url");
-  const adminPassword = "test-admin-" + randomBytes(6).toString("hex");
-  const brandPasswords = Object.fromEntries(brands.map((b) => [b.id, `test-${b.id}-${randomBytes(6).toString("hex")}`]));
+  const secret = opts.secret ?? randomBytes(32).toString("base64url");
+  const adminPassword = opts.adminPassword ?? "test-admin-" + randomBytes(6).toString("hex");
+  const brandPasswords =
+    opts.brandPasswords ?? Object.fromEntries(brands.map((b) => [b.id, `test-${b.id}-${randomBytes(6).toString("hex")}`]));
   const env: NodeJS.ProcessEnv = {
     ...process.env,
     NODE_ENV: "production" as const,
     SESSION_SECRET: secret,
     HIDES_STORE: "memory",
-    ADMIN_PASSWORD_HASH: hashPassword(adminPassword),
-    BRAND_PASSWORD_HASHES: JSON.stringify(Object.fromEntries(Object.entries(brandPasswords).map(([k, v]) => [k, hashPassword(v)]))),
+    ADMIN_PASSWORD_HASH: hashOnce(adminPassword),
+    BRAND_PASSWORD_HASHES: JSON.stringify(Object.fromEntries(Object.entries(brandPasswords).map(([k, v]) => [k, hashOnce(v)]))),
   };
   const child: ChildProcess = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(port)], {
     env,

@@ -13,9 +13,9 @@ export function keyPaths(o: unknown, prefix = ""): string[] {
 // The complete list of what a brand may receive. Adding a field to the brand
 // view means adding it here too, on purpose.
 export const BRAND_ALLOWED = [
-  "brand.name", "brand.vertical", "brand.market", "brand.liveSince", "brand.targetCpaNewCustomer", "brand.managementFeeRate",
+  "brand.name", // only the name: the rest of the Brands tab is internal
   "asOf.today", "asOf.dataThrough",
-  "summary.balance", "summary.dailySpendPace", "summary.spendThisMonth", "summary.lastFullWeek", "summary.cpaNewLastFullWeek",
+  "summary.balance", "summary.dailySpendPace", "summary.spendThisMonth", "summary.currentWeek", "summary.currentWeek.week", "summary.currentWeek.daysWithData", "summary.currentWeek.spend", "summary.lastFullWeek", "summary.cpaNewLastFullWeek",
   "summary.newCustomersLastFullWeek", "summary.cpaNewLast4Weeks",
   "totals.spend", "totals.managementFee", "totals.topUps", "totals.orders", "totals.newCustomers", "totals.revenue",
   "totals.cpa", "totals.cpaNew", "totals.aov", "totals.untrackedWeeks",
@@ -24,6 +24,7 @@ export const BRAND_ALLOWED = [
   ...["campaign", "spend", "newCustomers", "orders", "revenue", "cpaNew", "ctr"].map((k) => `campaigns[].${k}`),
   "campaigns", // null when there is no daily data
   "campaignWindowDays",
+  "totalsNote",
   "hidden[]", // names of hidden sections (only names, never their data)
   "totals", // null when the weekly section is hidden
 ];

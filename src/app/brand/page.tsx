@@ -12,7 +12,7 @@ export default async function BrandPage() {
   if (!v) notFound();
   return (
     <>
-      <TopBar title={`${v.brand.name}: Meta Ads report`} subtitle={`${v.brand.vertical} · ${v.brand.market}`} />
+      <TopBar title={v.brand.name} subtitle="Meta Ads weekly report" />
       <BrandReport v={v} />
     </>
   );

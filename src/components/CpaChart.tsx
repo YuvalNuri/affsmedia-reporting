@@ -14,11 +14,12 @@ const PAD = { top: 16, right: 88, bottom: 28, left: 48 };
 
 const fmt = (n: number) => `$${n.toFixed(2)}`;
 
-export function CpaChart({ points, target }: { points: CpaPoint[]; target: number }) {
+/** `target` is optional: the brand portal has no target (it is not in the brand's sheet). */
+export function CpaChart({ points, target }: { points: CpaPoint[]; target?: number }) {
   const [hover, setHover] = useState<number | null>(null);
   if (!points.length) return null;
   const values = points.map((p) => p.cpaNew).filter((v): v is number => v !== null);
-  const raw = Math.max(target, ...values) * 1.1;
+  const raw = Math.max(target ?? 0, ...values) * 1.1;
   const step = [5, 10, 20, 25, 50, 100, 200].find((s) => raw / s <= 4) ?? 500;
   const max = Math.ceil(raw / step) * step;
   const x = (i: number) => PAD.left + (i * (W - PAD.left - PAD.right)) / Math.max(1, points.length - 1);
@@ -43,7 +44,7 @@ export function CpaChart({ points, target }: { points: CpaPoint[]; target: numbe
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
         role="img"
-        aria-label={`CPA per new customer by week, target ${fmt(target)}`}
+        aria-label={`CPA per new customer by week${target !== undefined ? `, target ${fmt(target)}` : ""}`}
         onMouseLeave={() => setHover(null)}
       >
         {ticks.map((t) => (
@@ -54,18 +55,22 @@ export function CpaChart({ points, target }: { points: CpaPoint[]; target: numbe
             </text>
           </g>
         ))}
-        <line
-          x1={PAD.left}
-          x2={W - PAD.right}
-          y1={y(target)}
-          y2={y(target)}
-          stroke="var(--text-secondary)"
-          strokeWidth={1.5}
-          strokeDasharray="5 4"
-        />
-        <text x={W - PAD.right + 6} y={y(target) + 4} fontSize={11} fill="var(--text-primary)">
-          Target {fmt(target)}
-        </text>
+        {target !== undefined && (
+          <>
+            <line
+              x1={PAD.left}
+              x2={W - PAD.right}
+              y1={y(target)}
+              y2={y(target)}
+              stroke="var(--text-secondary)"
+              strokeWidth={1.5}
+              strokeDasharray="5 4"
+            />
+            <text x={W - PAD.right + 6} y={y(target) + 4} fontSize={11} fill="var(--text-primary)">
+              Target {fmt(target)}
+            </text>
+          </>
+        )}
         {segments.map((d, i) => (
           <path key={i} d={d} fill="none" stroke="var(--series-1)" strokeWidth={2} strokeLinejoin="round" />
         ))}
@@ -114,7 +119,7 @@ export function CpaChart({ points, target }: { points: CpaPoint[]; target: numbe
           <div className="mt-1">
             {h.cpaNew === null ? "Orders not tracked" : `${fmt(h.cpaNew)} per new customer`}
           </div>
-          {h.cpaNew !== null && (
+          {h.cpaNew !== null && target !== undefined && (
             <div className="text-muted">
               {h.cpaNew <= target ? `${fmt(target - h.cpaNew)} under target` : `${fmt(h.cpaNew - target)} over target`}
             </div>

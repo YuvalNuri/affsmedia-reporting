@@ -8,11 +8,14 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE, verifySession, type Session } from "./auth/token";
 import { findBrand } from "./data";
+import { passwordUnchanged } from "./auth/accounts";
 
 export async function getSession(): Promise<Session | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   const s = await verifySession(token);
-  if (s?.role === "brand" && !findBrand(s.brandId)) return null; // brand removed since login
+  if (!s) return null;
+  if (s.role === "brand" && !findBrand(s.brandId)) return null; // brand removed since login
+  if (!passwordUnchanged(s)) return null; // password changed since login: logged out
   return s;
 }
 

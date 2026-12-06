@@ -10,7 +10,7 @@ export type CampaignRow = {
 };
 
 /** Spend share as a thin bar; CPA coloured only with a text label beside it. */
-export function CampaignTable({ rows, target }: { rows: CampaignRow[]; target: number }) {
+export function CampaignTable({ rows, target }: { rows: CampaignRow[]; target?: number }) {
   return (
     <table className="w-full text-right text-sm">
       <thead className="text-xs text-muted">
@@ -25,7 +25,7 @@ export function CampaignTable({ rows, target }: { rows: CampaignRow[]; target: n
       </thead>
       <tbody>
         {rows.map((r) => {
-          const over = r.cpaNew !== null && r.cpaNew > target;
+          const over = target !== undefined && r.cpaNew !== null && r.cpaNew > target;
           return (
             <tr key={r.campaign} className="border-b border-line/60">
               <td className="py-2 text-left font-medium">{r.campaign}</td>
@@ -40,8 +40,11 @@ export function CampaignTable({ rows, target }: { rows: CampaignRow[]; target: n
               </td>
               <td className="px-2">{pct(r.ctr, 2)}</td>
               <td className="px-2">{num(r.newCustomers)}</td>
-              <td className={`px-2 font-medium ${over ? "text-critical-text" : "text-good-text"}`}>
-                {money(r.cpaNew)} <span className="text-xs font-normal text-muted">{r.cpaNew === null ? "" : over ? "above target" : "on target"}</span>
+              <td className={`px-2 font-medium ${target === undefined ? "" : over ? "text-critical-text" : "text-good-text"}`}>
+                {money(r.cpaNew)}{" "}
+                {target !== undefined && (
+                  <span className="text-xs font-normal text-muted">{r.cpaNew === null ? "" : over ? "above target" : "on target"}</span>
+                )}
               </td>
             </tr>
           );

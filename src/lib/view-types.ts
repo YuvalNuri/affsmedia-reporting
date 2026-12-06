@@ -45,20 +45,15 @@ export type BrandCampaign = {
 };
 
 export type BrandView = {
-  brand: {
-    name: string;
-    vertical: string;
-    market: string;
-    liveSince: string;
-    targetCpaNewCustomer: number;
-    managementFeeRate: number;
-  };
+  brand: { name: string }; // everything else about the brand is from the internal Brands tab
   asOf: { today: string; dataThrough: string };
-  hidden: SectionKey[]; // sections the admin has hidden for now; their data is not in this object
+  hidden: SectionKey[];
+  totalsNote: string | null; // temporary note that totals are recalculated // sections the admin has hidden for now; their data is not in this object
   summary: {
     balance: number | null;
     dailySpendPace: number | null; // spend + fee per day
-    spendThisMonth: number;
+    spendThisMonth: number | null; // null without daily data (no estimates)
+    currentWeek: { week: number; daysWithData: number; spend: number } | null; // the week in progress
     lastFullWeek: number | null;
     cpaNewLastFullWeek: number | null;
     newCustomersLastFullWeek: number | null;

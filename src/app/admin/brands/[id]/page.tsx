@@ -7,26 +7,19 @@ import { CpaChart } from "@/components/CpaChart";
 import { CampaignTable } from "@/components/CampaignTable";
 import { CorrectionsPanel } from "@/components/CorrectionsPanel";
 import { HidePanel } from "@/components/HidePanel";
+import { AdminWeeklyTable } from "@/components/AdminWeeklyTable";
 import { hideLog } from "@/lib/hides/store";
 import { SECTION_KEYS } from "@/lib/hides/rules";
-import { AsOf, LevelPill, Panel, Stat, Tag, TopBar } from "@/components/ui";
-import { money, money0, num, pct, shortDate } from "@/lib/format";
-import type { WeekFlag } from "@/lib/model";
-
-const FLAG_LABEL: Record<WeekFlag, { text: string; tone: "warn" | "info" | "neutral" }> = {
-  "partial-week": { text: "week to date", tone: "info" },
-  "tracking-gap": { text: "not tracked", tone: "warn" },
-  restated: { text: "restated", tone: "info" },
-  "fee-underbilled": { text: "fee under-billed", tone: "warn" },
-  "no-daily-data": { text: "no daily data", tone: "neutral" },
-};
+import { AsOf, LevelPill, Panel, Stat, TopBar } from "@/components/ui";
+import { money, money0, pct, shortDate } from "@/lib/format";
 
 export default async function AdminBrandPage({ params, searchParams }: PageProps<"/admin/brands/[id]">) {
   await requireAdminPage();
   const { id } = await params;
   const d = toAdminBrandDetail(id);
   if (!d) notFound();
-  const hide = (await searchParams).hide;
+  const sp = await searchParams;
+  const hide = sp.hide;
   const log = await hideLog(d.brand.id);
   const { brand, status: s } = d;
   const full = [...d.weeks].reverse().filter((w) => !w.flags.includes("partial-week"));
@@ -101,67 +94,7 @@ export default async function AdminBrandPage({ params, searchParams }: PageProps
         </Panel>
 
         <Panel title="Weekly report (internal)" right="newest first · ratios calculated from totals">
-          <div className="overflow-x-auto">
-            <table className="w-full text-right text-sm">
-              <thead className="text-xs text-muted">
-                <tr className="border-b border-line">
-                  <th className="py-2 pr-3 text-left">Week</th>
-                  <th className="px-2">Top-up</th>
-                  <th className="px-2">Spend</th>
-                  <th className="px-2">Fee</th>
-                  <th className="px-2">Balance</th>
-                  <th className="px-2">CTR</th>
-                  <th className="px-2">Orders</th>
-                  <th className="px-2">New cust.</th>
-                  <th className="px-2">Revenue</th>
-                  <th className="px-2">CPA new</th>
-                  <th className="px-2">Our costs</th>
-                  <th className="px-2">Our profit</th>
-                  <th className="pl-3 text-left">Flags / comment</th>
-                </tr>
-              </thead>
-              <tbody>
-                {d.weeks.map((w) => (
-                  <tr key={`${w.year}-${w.week}`} className="border-b border-line/60 align-top">
-                    <td className="py-2 pr-3 text-left whitespace-nowrap">
-                      <div className="font-medium">W{w.week}</div>
-                      <div className="text-xs text-muted">
-                        {shortDate(w.startDate)} – {shortDate(w.endDate)}
-                      </div>
-                    </td>
-                    <td className="px-2">{w.topUp ? money0(w.topUp) : ""}</td>
-                    <td className="px-2">{money(w.spend)}</td>
-                    <td className="px-2">
-                      {money(w.managementFee)}
-                      {w.flags.includes("fee-underbilled") && <div className="text-xs text-warning-text">sheet {money(w.feeInSheet)}</div>}
-                    </td>
-                    <td className={`px-2 ${w.balance < 0 ? "text-critical-text font-medium" : ""}`}>{money(w.balance)}</td>
-                    <td className="px-2">{pct(w.ratios.ctr, 2)}</td>
-                    <td className="px-2">{w.orders === null ? <Tag tone="warn">n/t</Tag> : num(w.orders)}</td>
-                    <td className="px-2">{w.newCustomers === null ? <Tag tone="warn">n/t</Tag> : num(w.newCustomers)}</td>
-                    <td className="px-2">{w.revenue === null ? <Tag tone="warn">n/t</Tag> : money0(w.revenue)}</td>
-                    <td
-                      className={`px-2 font-medium ${w.ratios.cpaNew !== null && w.ratios.cpaNew > brand.targetCpaNewCustomer ? "text-critical-text" : ""}`}
-                    >
-                      {money(w.ratios.cpaNew)}
-                    </td>
-                    <td className="px-2">{money0(w.ourCosts)}</td>
-                    <td className={`px-2 ${w.ourProfit !== null && w.ourProfit < 0 ? "text-critical-text" : ""}`}>{money0(w.ourProfit)}</td>
-                    <td className="max-w-xs pl-3 text-left">
-                      <div className="flex flex-wrap gap-1">
-                        {w.flags.map((f) => (
-                          <Tag key={f} tone={FLAG_LABEL[f].tone}>
-                            {FLAG_LABEL[f].text}
-                          </Tag>
-                        ))}
-                      </div>
-                      {w.internalComment && <div className="mt-1 text-xs text-muted">“{w.internalComment}”</div>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <AdminWeeklyTable weeks={d.weeks} target={brand.targetCpaNewCustomer} full={sp.columns === "all"} href={`/admin/brands/${brand.id}`} />
           <p className="mt-3 text-xs text-muted">
             n/t = not tracked. Week {d.weeks[0]?.week} is week to date ({d.weeks[0]?.daysWithData} of 7 days); its costs look like a full
             week, so its profit is not comparable yet.

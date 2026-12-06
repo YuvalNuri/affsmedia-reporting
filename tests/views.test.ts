@@ -62,3 +62,22 @@ describe("data fixes, as the admin sees them", () => {
     expect(g.changes).toContainEqual({ what: "W45 · Orders", before: "0", after: "not tracked" });
   });
 });
+
+describe("brands only get what is in their own sheet", () => {
+  it("no target, fee %, vertical, market or start date", () => {
+    for (const id of brandIds()) expect(Object.keys(toBrandView(id)!.brand)).toEqual(["name"]);
+  });
+
+  it("no estimated month spend without daily data; the week so far instead", () => {
+    const peak = toBrandView("peak-and-pine-coffee")!;
+    expect(peak.summary.spendThisMonth).toBeNull();
+    expect(peak.summary.currentWeek).toEqual({ week: 49, daysWithData: 3, spend: 3143.98 });
+    expect(toBrandView("nordwell")!.summary.spendThisMonth).toBeGreaterThan(0);
+  });
+
+  it("the note about recalculated totals shows until its end date, then disappears", () => {
+    expect(toBrandView("nordwell", [], new Date("2027-01-31T23:00:00Z"))!.totalsNote).toMatch(/calculated from the weekly numbers/);
+    expect(toBrandView("nordwell", [], new Date("2027-02-01T00:00:00Z"))!.totalsNote).toBeNull();
+    expect(toBrandView("nordwell", ["weekly"], new Date("2026-12-06T00:00:00Z"))!.totalsNote).toBeNull();
+  });
+});

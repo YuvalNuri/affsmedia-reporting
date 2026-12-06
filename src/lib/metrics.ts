@@ -112,9 +112,10 @@ export function dailyBurn(brand: Brand, weeks: WeeklyRow[]): number {
   const full = weeks.filter((w) => !w.flags.includes("partial-week"));
   const last = full.at(-1);
   const partial = weeks.find((w) => w.flags.includes("partial-week"));
-  const spend = (last?.spend ?? 0) + (partial?.spend ?? 0);
+  // Spend plus the fee actually charged in those weeks (not a fee rate).
+  const cost = [last, partial].reduce((s, w) => s + (w ? w.spend + w.managementFee : 0), 0);
   const days = (last ? 7 : 0) + (partial?.daysWithData ?? 0);
-  return days ? round2((spend / days) * (1 + brand.managementFeeRate)) : 0;
+  return days ? round2(cost / days) : 0;
 }
 
 export function cpaStatusFor(cpaNew: number | null, target: number): CpaStatus {

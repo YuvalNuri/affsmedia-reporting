@@ -19,10 +19,8 @@ function Unavailable({ title }: { title: string }) {
 import { longDate, money, money0, monthName, num, pct, shortDate } from "@/lib/format";
 
 export function BrandReport({ v }: { v: BrandView }) {
-  const target = v.brand.targetCpaNewCustomer;
   const s = v.summary;
   const full = [...v.weeks].reverse().filter((w) => !w.partial);
-  const cpaTone = s.cpaNewLastFullWeek === null ? undefined : s.cpaNewLastFullWeek <= target ? "good" : "warn";
   const showBalance = s.balance !== null && s.dailySpendPace !== null;
   const runwayDays = showBalance && s.balance! > 0 && s.dailySpendPace! > 0 ? Math.floor(s.balance! / s.dailySpendPace!) : null;
   const totals = v.totals;
@@ -48,11 +46,18 @@ export function BrandReport({ v }: { v: BrandView }) {
         <Stat
           label={`Cost per new customer, week ${s.lastFullWeek ?? "–"}`}
           value={money(s.cpaNewLastFullWeek)}
-          note={`your target ${money0(target)} · last 4 weeks ${money(s.cpaNewLast4Weeks)}`}
-          tone={cpaTone}
+          note={`last 4 weeks ${money(s.cpaNewLast4Weeks)}`}
         />
         <Stat label={`New customers, week ${s.lastFullWeek ?? "–"}`} value={num(s.newCustomersLastFullWeek)} />
-        <Stat label={`Ad spend in ${monthName(v.asOf.today)} so far`} value={money0(s.spendThisMonth)} />
+        {s.spendThisMonth !== null ? (
+          <Stat label={`Ad spend in ${monthName(v.asOf.today)} so far`} value={money0(s.spendThisMonth)} />
+        ) : (
+          <Stat
+            label={s.currentWeek ? `Ad spend, week ${s.currentWeek.week} so far` : "Ad spend this week"}
+            value={money0(s.currentWeek?.spend)}
+            note={s.currentWeek ? `${s.currentWeek.daysWithData} of 7 days` : undefined}
+          />
+        )}
       </div>
 
       {restated.length > 0 && (
@@ -72,9 +77,8 @@ export function BrandReport({ v }: { v: BrandView }) {
         <Unavailable title="Weekly report" />
       ) : (
         <>
-          <Panel title="Cost per new customer, by week" right="dashed line = your target">
+          <Panel title="Cost per new customer, by week">
             <CpaChart
-              target={target}
               points={full.map((w) => ({ week: w.week, label: `${shortDate(w.startDate)} – ${shortDate(w.endDate)}`, cpaNew: w.cpaNew }))}
             />
           </Panel>
@@ -140,7 +144,7 @@ export function BrandReport({ v }: { v: BrandView }) {
                         <td className="px-2">{w.newCustomers === null ? nt : num(w.newCustomers)}</td>
                         <td className="px-2">{w.revenue === null ? nt : money0(w.revenue)}</td>
                         <td className="px-2">{money(w.cpa)}</td>
-                        <td className={`px-2 font-medium ${w.cpaNew !== null && w.cpaNew > target ? "text-critical-text" : ""}`}>
+                        <td className="px-2 font-medium">
                           {money(w.cpaNew)}
                         </td>
                         <td className="px-2">{money(w.aov)}</td>
@@ -165,9 +169,15 @@ export function BrandReport({ v }: { v: BrandView }) {
                 </tfoot>
               </table>
             </div>
+            {v.totalsNote && (
+              <p className="mt-3 rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-sm">
+                <span aria-hidden>ⓘ </span>
+                {v.totalsNote}
+              </p>
+            )}
             <ul className="mt-3 space-y-1 text-xs text-muted">
               {showBalance && (
-                <li>Balance = top-ups minus ad spend minus the management fee ({pct(v.brand.managementFeeRate)} of ad spend).</li>
+                <li>Balance = top-ups minus ad spend minus the management fee.</li>
               )}
               <li>CPA = ad spend ÷ orders. CPA new = ad spend ÷ new customers. Totals are calculated from the summed numbers.</li>
               {totals.untrackedWeeks > 0 && (
@@ -184,7 +194,6 @@ export function BrandReport({ v }: { v: BrandView }) {
       ) : v.campaigns ? (
         <Panel title={`Campaigns, last ${v.campaignWindowDays} days`}>
           <CampaignTable
-            target={target}
             rows={v.campaigns.map((c) => ({
               campaign: c.campaign,
               spend: c.spend,

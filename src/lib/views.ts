@@ -10,6 +10,7 @@ import { attentionFor, sortAttention } from "./attention";
 import { brandStatus, campaignSummary, ratios, round2, runningBalances, spendThisMonth, sum } from "./metrics";
 import { groupCorrections } from "./corrections";
 import type { SectionKey } from "./hides/rules";
+import { TOTALS_NOTE, noteActive } from "./notices";
 import type { AdminBrandDetail, AdminOverview, BrandView } from "./view-types";
 
 const CAMPAIGN_WINDOW_DAYS = 28;
@@ -20,7 +21,7 @@ const asOf = () => ({ today: meta.today, dataThrough: meta.dataThrough });
  * (see lib/hides). Their values are left out here, on the server, so they are
  * never sent to the brand's browser, not even in the page's hidden data.
  */
-export function toBrandView(brandId: string, hidden: SectionKey[] = []): BrandView | null {
+export function toBrandView(brandId: string, hidden: SectionKey[] = [], now = new Date()): BrandView | null {
   const b = findBrand(brandId);
   if (!b) return null;
   const hideBalance = hidden.includes("balance");
@@ -35,25 +36,26 @@ export function toBrandView(brandId: string, hidden: SectionKey[] = []): BrandVi
   const last = status.lastFullWeek;
 
   return {
-    brand: {
-      name: b.name,
-      vertical: b.vertical,
-      market: b.market,
-      liveSince: b.liveSince,
-      targetCpaNewCustomer: b.targetCpaNewCustomer,
-      managementFeeRate: b.managementFeeRate,
-    },
+    // Only the name: target, fee %, vertical and market come from the internal
+    // Brands tab, not from the brand's own sheet, so they are not sent.
+    brand: { name: b.name },
     asOf: asOf(),
     hidden: [...hidden],
     summary: {
       balance: hideBalance ? null : status.balance,
       dailySpendPace: hideBalance ? null : status.dailyBurn,
-      spendThisMonth: spendThisMonth(weeks, daily, meta),
+      // From daily data only; without it there is no real month figure (no estimates).
+      spendThisMonth: daily.length ? spendThisMonth(weeks, daily, meta) : null,
+      currentWeek:
+        status.currentWeek && !hideWeekly
+          ? { week: status.currentWeek.week, daysWithData: status.currentWeek.daysWithData, spend: status.currentWeek.spend }
+          : null,
       lastFullWeek: last ? last.week : null,
       cpaNewLastFullWeek: status.cpaNewLastFullWeek,
       newCustomersLastFullWeek: last ? last.newCustomers : null,
       cpaNewLast4Weeks: status.cpaNewLast4Weeks,
     },
+    totalsNote: !hideWeekly && noteActive(TOTALS_NOTE.until, now) ? TOTALS_NOTE.text : null,
     totals: hideWeekly
       ? null
       : {

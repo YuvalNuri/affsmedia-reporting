@@ -19,7 +19,9 @@ beforeAll(async () => {
 afterAll(() => t?.stop());
 
 /** Field names and text that must never reach a brand. */
-const INTERNAL_KEYS = ["ourCosts", "ourProfit", "internalComment", "internalNotes", "paymentTerms", "accountManager", "brandContact", "feeInSheet", "balanceInSheet", "corrections"];
+const INTERNAL_KEYS = ["ourCosts", "ourProfit", "internalComment", "internalNotes", "paymentTerms", "accountManager", "brandContact", "feeInSheet", "balanceInSheet", "corrections",
+  // From the internal Brands tab, not the brand's own sheet:
+  "targetCpaNewCustomer", "managementFeeRate", "vertical", "liveSince"];
 /** HTML and the React stream escape "&" differently; compare on decoded text. */
 const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/\\u0026/g, "&").replace(/&#x27;|&#39;/g, "'");
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -32,6 +34,7 @@ function forbiddenFor(brandId: string): { label: string; re: RegExp }[] {
     out.push({ label: `payment terms of ${b.id}`, re: new RegExp(escapeRe(b.paymentTerms)) });
     out.push({ label: `contact of ${b.id}`, re: new RegExp(escapeRe(b.brandContact)) });
     out.push({ label: `account manager of ${b.id}`, re: new RegExp(`\\b${escapeRe(b.accountManager)}\\b`) });
+    out.push({ label: `vertical of ${b.id}`, re: new RegExp(escapeRe(b.vertical), "i") });
     if (b.id !== brandId) {
       out.push({ label: `other brand name ${b.name}`, re: new RegExp(escapeRe(b.name), "i") });
       out.push({ label: `other brand id ${b.id}`, re: new RegExp(escapeRe(b.id), "i") });

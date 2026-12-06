@@ -17,8 +17,8 @@ export default async function BrandPreviewPage({ params }: PageProps<"/admin/bra
         Preview: this is exactly what {v.brand.name} sees when they sign in.
       </div>
       <TopBar
-        title={`${v.brand.name}: Meta Ads report`}
-        subtitle={`${v.brand.vertical} · ${v.brand.market}`}
+        title={v.brand.name}
+        subtitle="Meta Ads weekly report"
         back={{ href: `/admin/brands/${id}`, label: "Back to internal view" }}
       />
       <BrandReport v={v} />

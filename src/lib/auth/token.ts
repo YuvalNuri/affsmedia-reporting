@@ -5,7 +5,12 @@
  */
 import { SignJWT, jwtVerify } from "jose";
 
-export type Session = { role: "admin" } | { role: "brand"; brandId: string };
+/**
+ * `pv` ("password version") is a stamp of the password the person logged in
+ * with. If that password is changed, the stamp no longer matches and the
+ * session stops working (see lib/dal.ts), so everyone using it is logged out.
+ */
+export type Session = ({ role: "admin" } | { role: "brand"; brandId: string }) & { pv?: string };
 
 export const SESSION_COOKIE = "session";
 export const SESSION_HOURS = 8;
@@ -17,7 +22,7 @@ function key(secret: string | undefined): Uint8Array {
 }
 
 export async function signSession(s: Session, secret = process.env.SESSION_SECRET): Promise<string> {
-  return new SignJWT({ role: s.role, ...(s.role === "brand" ? { brandId: s.brandId } : {}) })
+  return new SignJWT({ role: s.role, ...(s.role === "brand" ? { brandId: s.brandId } : {}), ...(s.pv ? { pv: s.pv } : {}) })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuer(ISSUER)
     .setSubject(s.role === "admin" ? "admin" : s.brandId)
@@ -31,9 +36,10 @@ export async function verifySession(token: string | undefined, secret = process.
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, key(secret), { algorithms: ["HS256"], issuer: ISSUER });
-    if (payload.role === "admin" && payload.sub === "admin") return { role: "admin" };
+    const pv = typeof payload.pv === "string" ? { pv: payload.pv } : {};
+    if (payload.role === "admin" && payload.sub === "admin") return { role: "admin", ...pv };
     if (payload.role === "brand" && typeof payload.brandId === "string" && payload.sub === payload.brandId)
-      return { role: "brand", brandId: payload.brandId };
+      return { role: "brand", brandId: payload.brandId, ...pv };
     return null;
   } catch {
     return null;
