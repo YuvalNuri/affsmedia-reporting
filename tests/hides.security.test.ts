@@ -12,8 +12,9 @@ import { brands, get, login, startTarget, type Target } from "./helpers/server";
 let t: Target;
 const cookies: Record<string, string> = {};
 const PEAK = "peak-and-pine-coffee";
-const REASON = "Agreeing the overdue top-up with the brand before they see the balance";
-const ADMIN_NAME = "Test Admin Zed";
+// Clearly labelled: on the live site these entries stay in the hide log.
+const REASON = "Automated security test: checks that hidden data never reaches the brand";
+const ADMIN_NAME = "Automated test";
 
 beforeAll(async () => {
   t = await startTarget();

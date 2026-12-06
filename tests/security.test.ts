@@ -81,10 +81,11 @@ describe("login", () => {
       expect(r.status).toBe(401);
     }
   });
+  // A made-up username, so a run against the live site never locks a real account.
   it("blocks repeated guessing (429 after 5 failures)", async () => {
     const statuses: number[] = [];
     for (let i = 0; i < 7; i++) {
-      const r = await fetch(`${t.base}/api/auth/login`, { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": "10.9.9.3" }, body: JSON.stringify({ username: "admin", password: `guess-${i}` }) });
+      const r = await fetch(`${t.base}/api/auth/login`, { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": "10.9.9.3" }, body: JSON.stringify({ username: "rate-limit-probe", password: `guess-${i}` }) });
       statuses.push(r.status);
     }
     expect(statuses.slice(0, 5)).toEqual([401, 401, 401, 401, 401]);
