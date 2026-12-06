@@ -27,7 +27,7 @@ if (!admin || !Object.keys(brands).length) {
 
 const r = spawnSync(
   process.execPath,
-  ["node_modules/vitest/vitest.mjs", "run", "tests/security.test.ts", "tests/hides.security.test.ts", "tests/password-change.security.test.ts"],
+  ["node_modules/vitest/vitest.mjs", "run", "--reporter=verbose", "--testTimeout=20000", "--hookTimeout=60000", "tests/security.test.ts", "tests/hides.security.test.ts", "tests/password-change.security.test.ts"],
   {
     stdio: "inherit",
     env: { ...process.env, SECURITY_BASE_URL: base, TEST_ADMIN_PASSWORD: admin, TEST_BRAND_PASSWORDS: JSON.stringify(brands) },
